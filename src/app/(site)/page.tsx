@@ -1,0 +1,51 @@
+import { Hero } from "@/components/home/hero";
+import { AboutStats } from "@/components/home/about-stats";
+import { Solutions } from "@/components/home/solutions";
+import { Process } from "@/components/home/process";
+import { ProjectsCarousel } from "@/components/home/projects-carousel";
+import { WhyUs } from "@/components/home/why-us";
+import { Insights } from "@/components/home/insights";
+import { Testimonials } from "@/components/home/testimonials";
+import { JsonLd } from "@/components/site/json-ld";
+import { site } from "@/content/site";
+import { services } from "@/content/services";
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "GeneralContractor",
+          "@id": `${site.url}/#business`,
+          name: site.name,
+          url: site.url,
+          logo: `${site.url}/brand/admoltech-logo.png`,
+          image: `${site.url}/images/projects/kano-solar-aerial.jpg`,
+          telephone: "+2349060704168",
+          email: site.email,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Suite B9, Abraham Plaza, Beside ABC Transport, Utako",
+            addressLocality: "Abuja",
+            addressCountry: "NG",
+          },
+          areaServed: { "@type": "Country", name: "Nigeria" },
+          sameAs: site.social.map((s) => s.href),
+          makesOffer: services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
+          })),
+        }}
+      />
+      <Hero />
+      <AboutStats />
+      <Solutions />
+      <Process />
+      <ProjectsCarousel />
+      <WhyUs />
+      <Insights />
+      <Testimonials />
+    </>
+  );
+}
