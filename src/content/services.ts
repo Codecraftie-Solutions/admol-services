@@ -129,8 +129,8 @@ export const services: Service[] = [
     ctaBody:
       "Share the equipment you want to support and your preferred backup duration. We will help define the right next step.",
     ctaLabel: "Request an assessment",
-    image: "/images/projects/kano-inverter-room.jpeg",
-    imageAlt: "Inverter and power-conversion equipment installed by Admoltech",
+    image: "/images/inverters/hybrid-inverter-lithium.jpg",
+    imageAlt: "Hybrid inverter with lithium battery installed by Admoltech",
     related: [
       "solar-street-light-installation-abuja",
       "cctv-installation-abuja",

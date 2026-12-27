@@ -3,6 +3,7 @@ import { ArrowUpRight, Tv } from "lucide-react";
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { site } from "@/content/site";
+import { documentedStates } from "@/content/gallery";
 
 export function AboutStats() {
   return (
@@ -53,9 +54,11 @@ export function AboutStats() {
         <div className="col-span-1 flex aspect-[4/5] flex-col justify-between rounded-[var(--radius-card)] bg-brand-500 p-5 text-white">
           <p className="text-xs text-white/80">Project footprint</p>
           <div>
-            <p className="text-5xl font-semibold tracking-tight sm:text-6xl">4</p>
+            <p className="text-5xl font-semibold tracking-tight sm:text-6xl">
+              {documentedStates.length}
+            </p>
             <p className="mt-2 text-sm text-white/85">
-              States with documented projects — Kano, Akwa Ibom, Osun &amp; FCT.
+              States with GPS-documented field work, from Kano to Akwa Ibom.
             </p>
           </div>
         </div>

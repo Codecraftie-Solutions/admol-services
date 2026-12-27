@@ -38,7 +38,7 @@ export function ProjectsCarousel() {
           tone="light"
           eyebrow="Our work"
           title="Real projects. Documented field delivery."
-          aside="Every project below is recorded on site — solar, road, electrical and water infrastructure delivered across four states."
+          aside="Every project below is recorded on site — solar, street-lighting, road, electrical and water infrastructure."
         />
 
         <div className="mt-12 overflow-hidden" ref={emblaRef}>

@@ -7,6 +7,7 @@ import { WhyUs } from "@/components/home/why-us";
 import { Insights } from "@/components/home/insights";
 import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/site/json-ld";
+import { MediaSection } from "@/components/media/media-section";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 
@@ -44,6 +45,7 @@ export default function HomePage() {
       <Process />
       <ProjectsCarousel />
       <WhyUs />
+      <MediaSection />
       <Insights />
       <Testimonials />
     </>

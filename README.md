@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Admoltech Services — website
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) + Tailwind CSS v4, with a Sanity-powered blog.
+The previous static site lives in `legacy/` for reference until launch.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # fill in values — see below
+pnpm dev                      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Verify visuals with a production build (`pnpm build && pnpm start`); it's closest to what Vercel serves.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What |
+| --- | --- |
+| `src/content/` | Site copy as data: services, projects, field gallery, media/videos, home-page items |
+| `src/app/(site)/` | Public pages (home, about, services, projects, blog, contact) |
+| `src/app/studio/` | Embedded Sanity Studio at `/studio` (blog editing) |
+| `src/sanity/` | Sanity client, schema and blog queries |
+| `src/app/api/revalidate` | Sanity webhook → refreshes blog pages on publish |
+| `public/images`, `public/videos` | Photos and videos (originals remain in `legacy/`) |
 
-## Learn More
+Placeholders to replace before launch are in `src/content/home.ts` (testimonials — they render with a “Sample” badge).
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET` | Blog CMS. Create with `npx sanity@latest init --env` |
+| `SANITY_REVALIDATE_SECRET` | Shared secret for the Sanity webhook |
+| `RESEND_API_KEY` | Contact-form email delivery (verify `admolservices.com` in Resend) |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Enquiry recipient and sender |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import the repo in Vercel and add the environment variables above.
+2. In Sanity → API: add `https://www.admolservices.com` (and the Vercel preview domain) as CORS origins with credentials, so `/studio` works.
+3. In Sanity → API → Webhooks: POST `https://www.admolservices.com/api/revalidate`, filter `_type == "post"`, projection `{ _type, slug }`, secret = `SANITY_REVALIDATE_SECRET`.
+4. Point the domain at Vercel. Legacy `*.html` URLs 301-redirect to the new routes (`next.config.ts`).

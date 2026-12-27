@@ -58,8 +58,91 @@ export const projects: Project[] = [
       { src: "/images/projects/kano-solar-panels.jpeg", alt: "Rows of solar PV modules" },
       { src: "/images/projects/kano-inverter-room.jpeg", alt: "Inverter and power-conversion room" },
       { src: "/images/projects/kano-solar-panels-2.jpeg", alt: "Solar PV modules and mounting structures" },
+      { src: "/images/projects/kano-solar-panels-3.jpeg", alt: "PV module rows across the site" },
     ],
     service: "inverter-installation-abuja",
+  },
+  {
+    slug: "solar-street-lights-osogbo",
+    title: "Solar Street Lights",
+    category: "Street Lighting",
+    location: "Osogbo, Osun",
+    summary: "Residential street lighting along GRA Lane and Femi Adefila Crescent.",
+    metaDescription:
+      "See documented Admoltech solar street-light installation in Osogbo, Osun — pole erection, panel staging and night-time lighting along residential streets.",
+    headline: "Residential solar street lighting in Osogbo",
+    facts: [
+      { label: "Location", value: "Osogbo, Osun" },
+      { label: "Project type", value: "Solar street lighting" },
+      { label: "Work shown", value: "Pole erection and luminaire installation" },
+      { label: "Documented", value: "September 2023" },
+      { label: "Delivery", value: "Supply, installation and commissioning" },
+      { label: "Sector", value: "Residential infrastructure" },
+    ],
+    overview:
+      "These GPS-stamped photographs document Admoltech solar street-light work along GRA Lane and Femi Adefila Crescent in Osogbo, Osun. The record covers panel staging, pole erection by the field team and the completed lights operating after dark.",
+    scopeTitle: "From staging to night-time operation",
+    scopeBody:
+      "Street-light installation brings together the lighting layout, pole foundations, panel orientation and battery autonomy. The images follow that sequence from equipment on site to finished, working lights.",
+    scope: [
+      "Solar panels staged and checked on site",
+      "Pole erection and luminaire mounting",
+      "Installation along residential streets and frontages",
+      "Night-time operation verified after commissioning",
+    ],
+    closingTitle: "Day and night record",
+    closingBody:
+      "Daytime and night-time photographs of the same streets show the completed installation and the lighting coverage it provides.",
+    cover: "/images/field/osogbo-cover.jpg",
+    coverAlt: "Solar street lights illuminating a residential street in Osogbo at night",
+    gallery: [
+      { src: "/images/field/osogbo-street-lights-day.jpg", alt: "Solar street lights along a residential street in daylight" },
+      { src: "/images/field/osogbo-street-lights-night-3.jpg", alt: "The same street lit at night" },
+      { src: "/images/field/osogbo-pole-installation.jpg", alt: "Field team erecting a street-light pole" },
+      { src: "/images/field/osogbo-solar-panels.jpg", alt: "Solar panels staged on site before installation" },
+      { src: "/images/field/osogbo-street-lights-night.jpg", alt: "Street lights on GRA Lane at night" },
+      { src: "/images/field/osogbo-street-lights-night-2.jpg", alt: "Street lights outside a residential frontage at night" },
+    ],
+    service: "solar-street-light-installation-abuja",
+  },
+  {
+    slug: "solar-street-lights-lugbe",
+    title: "Solar Street Lights",
+    category: "Street Lighting",
+    location: "Lugbe, FCT",
+    summary: "Estate street lighting documented by day and after dark.",
+    metaDescription:
+      "See documented Admoltech solar street-light installation in Lugbe, Federal Capital Territory, photographed by day and at night.",
+    headline: "Estate solar street lighting in Lugbe",
+    facts: [
+      { label: "Location", value: "Lugbe, FCT" },
+      { label: "Project type", value: "Solar street lighting" },
+      { label: "Work shown", value: "Completed pole-mounted lights" },
+      { label: "Documented", value: "August 2023" },
+      { label: "Delivery", value: "Supply and installation" },
+      { label: "Sector", value: "Estate infrastructure" },
+    ],
+    overview:
+      "These GPS-stamped photographs document completed Admoltech solar street lights in Lugbe, Federal Capital Territory, recorded in daylight and again after dark along the same stretch.",
+    scopeTitle: "Lighting that works without the grid",
+    scopeBody:
+      "Each light combines its own panel, battery and luminaire, so the installation operates independently of grid supply along estate roads and boundary walls.",
+    scope: [
+      "Pole-mounted all-in-one solar luminaires",
+      "Placement along estate roads and boundaries",
+      "Daytime charging, automatic night-time operation",
+      "Installation and handover by the Admoltech team",
+    ],
+    closingTitle: "Day and night record",
+    closingBody:
+      "Paired day and night images show the installed lights and the coverage they deliver once the sun goes down.",
+    cover: "/images/field/lugbe-cover.jpg",
+    coverAlt: "Solar street lights lit at night in Lugbe, FCT",
+    gallery: [
+      { src: "/images/field/lugbe-street-lights-day.jpg", alt: "Solar street lights in Lugbe in daylight" },
+      { src: "/images/field/lugbe-street-lights-night.jpg", alt: "The same lights operating at night" },
+    ],
+    service: "solar-street-light-installation-abuja",
   },
   {
     slug: "road-construction-essien-udim",
