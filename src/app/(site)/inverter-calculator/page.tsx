@@ -32,7 +32,7 @@ export default async function InverterCalculatorPage() {
       <PageHeader
         eyebrow="Free tool"
         title="What size inverter do you need?"
-        description="Pick what you want to keep running and for how long. You'll get a suggested inverter, battery and solar panel size in seconds."
+        description="Start from a typical home or office, say how long outages last, then fine-tune the list. The sizing note on the right updates as you go."
         crumbs={[
           { label: "Services", href: "/services" },
           { label: "Inverter calculator", href: "/inverter-calculator" },

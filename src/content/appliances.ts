@@ -68,10 +68,6 @@ export function sizeSystem(qty: Record<string, number>, backupHours: number): Si
   const peakWatts = runningWatts + largestMotor * 2;
   const dailyWh = chosen.reduce((sum, a) => sum + a.watts * qty[a.id] * a.duty * backupHours, 0);
 
-  // 0.8 power factor and 25% headroom on the running load.
-  const neededKva = Math.max((runningWatts * 1.25) / 800, peakWatts / 1000 / 0.8 / 1.5);
-  const inverterKva = runningWatts ? roundUpTo(INVERTER_SIZES_KVA, neededKva) : 0;
-
   // Lithium: ~90% usable, ~90% round-trip efficiency.
   const batteryNeeded = dailyWh / 0.9 / 0.9 / 1000;
   const batteryKwh = dailyWh ? roundUpTo(BATTERY_SIZES_KWH, batteryNeeded) : 0;
@@ -79,6 +75,12 @@ export function sizeSystem(qty: Record<string, number>, backupHours: number): Si
   // Panels to refill the battery's daily use, allowing ~20% losses.
   const panelKwNeeded = dailyWh / 1000 / PEAK_SUN_HOURS / 0.8;
   const panels = dailyWh ? Math.max(2, Math.ceil((panelKwNeeded * 1000) / PANEL_WATTS)) : 0;
+  const panelKw = (panels * PANEL_WATTS) / 1000;
+
+  // Inverter: 0.8 power factor with 25% headroom on the running load, enough surge for the
+  // largest motor, and a hybrid charger big enough to take the panels (~1.3x PV per kVA).
+  const neededKva = Math.max((runningWatts * 1.25) / 800, peakWatts / 1000 / 0.8 / 1.5, panelKw / 1.3);
+  const inverterKva = runningWatts ? roundUpTo(INVERTER_SIZES_KVA, neededKva) : 0;
 
   return {
     runningWatts,
@@ -87,7 +89,7 @@ export function sizeSystem(qty: Record<string, number>, backupHours: number): Si
     inverterKva,
     batteryKwh,
     panels,
-    panelKw: (panels * PANEL_WATTS) / 1000,
+    panelKw,
     hasHeavy: chosen.some((a) => a.heavy),
     tooLarge: neededKva > INVERTER_SIZES_KVA[INVERTER_SIZES_KVA.length - 1] || batteryNeeded > 30,
   };
