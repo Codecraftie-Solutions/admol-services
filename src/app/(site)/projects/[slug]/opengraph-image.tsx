@@ -1,17 +1,18 @@
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
-import { getProject, projects } from "@/content/projects";
+import { getProjects } from "@/sanity/projects";
 
 export const alt = "Admoltech project";
 export const size = ogSize;
 export const contentType = ogContentType;
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = getProject(slug) ?? projects[0];
+  const projects = await getProjects();
+  const p = projects.find((x) => x.slug === slug) ?? projects[0];
   return renderOgImage({
     eyebrow: `${p.category} · ${p.location}`,
     title: p.headline,

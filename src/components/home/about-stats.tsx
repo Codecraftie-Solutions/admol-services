@@ -4,11 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
-import { documentedStates } from "@/content/gallery";
-import { sites } from "@/content/sites";
+import { getSitesAndStates } from "@/sanity/projects";
 import { services } from "@/content/services";
 
-export function AboutStats() {
+export async function AboutStats() {
+  const { sites, states: documentedStates } = await getSitesAndStates();
   return (
     <section className="container-page py-20 lg:py-28">
       <div className="grid gap-8 lg:grid-cols-12">

@@ -11,7 +11,7 @@ import { ProjectCard } from "@/components/cards/project-card";
 import { CtaPanel } from "@/components/site/cta-panel";
 import { JsonLd } from "@/components/site/json-ld";
 import { getService, services } from "@/content/services";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/sanity/projects";
 import { serviceGalleries } from "@/content/gallery";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const gallery = serviceGalleries[slug] ?? [];
-  const relatedProjects = projects.filter((p) => p.service === slug);
+  const relatedProjects = (await getProjects()).filter((p) => p.service === slug);
   const related = service.related
     .map((r) => getService(r))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/sanity/projects";
 import { serviceGalleries } from "@/content/gallery";
 import { getPosts } from "@/sanity/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPosts();
+  const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
   const url = (path: string) => `${site.url}${path}`;
 
   return [
@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: url(`/projects/${p.slug}`),
       changeFrequency: "yearly" as const,
       priority: 0.7,
-      images: [url(p.cover), ...p.gallery.map((g) => url(g.src))],
+      images: [p.cover, ...p.gallery.map((g) => g.src)].map((src) => (src.startsWith("http") ? src : url(src))),
     })),
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.7 },
     ...posts.map((p) => ({ url: url(`/blog/${p.slug}`), lastModified: p.publishedAt, priority: 0.6 })),

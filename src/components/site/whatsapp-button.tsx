@@ -1,9 +1,10 @@
-import { site } from "@/content/site";
+import { getSettings } from "@/sanity/settings";
 
-export function WhatsAppButton() {
+export async function WhatsAppButton() {
+  const contact = await getSettings();
   return (
     <a
-      href={site.whatsapp}
+      href={contact.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Admoltech on WhatsApp"

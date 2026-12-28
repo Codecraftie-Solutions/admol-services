@@ -13,7 +13,7 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function Header() {
+export function Header({ phone }: { phone: { display: string; href: string } }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -75,11 +75,11 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href={site.phones[0].href}
+            href={phone.href}
             className="hidden items-center gap-2 text-sm text-muted transition-colors hover:text-ink xl:flex"
           >
             <Phone aria-hidden className="size-4" />
-            {site.phones[0].display}
+            {phone.display}
           </a>
           <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
             Get a quote
@@ -121,8 +121,8 @@ export function Header() {
             <ButtonLink href="/contact" arrow>
               Get a quote
             </ButtonLink>
-            <ButtonLink href={site.phones[0].href} variant="outline" external>
-              Call {site.phones[0].display}
+            <ButtonLink href={phone.href} variant="outline" external>
+              Call {phone.display}
             </ButtonLink>
           </div>
         </nav>

@@ -6,8 +6,8 @@ import { ProjectCard } from "@/components/cards/project-card";
 import { Gallery } from "@/components/media/gallery";
 import { VideoCard } from "@/components/media/video-card";
 import { CtaPanel } from "@/components/site/cta-panel";
-import { projects } from "@/content/projects";
-import { documentedStates, fieldGallery } from "@/content/gallery";
+import { fieldGallery } from "@/content/gallery";
+import { getProjects, getSitesAndStates } from "@/sanity/projects";
 import { showcaseVideo } from "@/content/media";
 import { ProjectsOverviewMap } from "@/components/map/site-map";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
@@ -18,7 +18,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/projects",
 });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const [projects, { states: documentedStates }] = await Promise.all([getProjects(), getSitesAndStates()]);
   return (
     <>
       <PageHeader

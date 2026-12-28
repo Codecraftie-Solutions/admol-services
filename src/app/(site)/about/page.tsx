@@ -10,9 +10,8 @@ import { ImageReveal, Reveal, RevealGroup, RevealItem } from "@/components/motio
 import { CountUp } from "@/components/motion/count-up";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
-import { documentedStates } from "@/content/gallery";
-import { projects } from "@/content/projects";
-import { sites } from "@/content/sites";
+import { getProjects, getSitesAndStates } from "@/sanity/projects";
+import { getSettings } from "@/sanity/settings";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +21,12 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [projects, { sites, states: documentedStates }, contact] = await Promise.all([
+    getProjects(),
+    getSitesAndStates(),
+    getSettings(),
+  ]);
   const stats = [
     { value: services.length, label: "Trades under one company" },
     { value: documentedStates.length, label: "States with GPS-stamped work" },
@@ -33,11 +37,12 @@ export default function AboutPage() {
   const details: { label: string; value: React.ReactNode }[] = [
     { label: "Registered name", value: site.name },
     { label: "Registration", value: `${site.rcNumber}, Corporate Affairs Commission` },
-    { label: "Office", value: site.address },
+    { label: "Office", value: contact.address },
+    ...(contact.hours ? [{ label: "Business hours", value: contact.hours }] : []),
     { label: "Founder & CEO", value: "Ademola Adedeji" },
     {
       label: "Phone",
-      value: site.phones.map((p) => (
+      value: contact.phones.map((p) => (
         <a key={p.href} href={p.href} className="block hover:text-brand-600">
           {p.display}
         </a>
@@ -46,8 +51,8 @@ export default function AboutPage() {
     {
       label: "Email",
       value: (
-        <a href={`mailto:${site.email}`} className="hover:text-brand-600">
-          {site.email}
+        <a href={`mailto:${contact.email}`} className="hover:text-brand-600">
+          {contact.email}
         </a>
       ),
     },
@@ -175,7 +180,7 @@ export default function AboutPage() {
       <div className="pt-20 lg:pt-28">
         <CtaPanel
           title="Visit the office, or send us the site."
-          body={`We're at ${site.address}. If you'd rather not travel, a few photos on WhatsApp is enough to start.`}
+          body={`We're at ${contact.address}. If you'd rather not travel, a few photos on WhatsApp is enough to start.`}
           image="/images/field/bridge-street-light-install.jpg"
         />
       </div>

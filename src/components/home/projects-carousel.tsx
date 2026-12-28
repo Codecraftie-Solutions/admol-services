@@ -8,11 +8,11 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { GeoTag } from "@/components/ui/geo-tag";
 import { Reveal } from "@/components/motion/reveal";
 
-export function ProjectsCarousel() {
+export function ProjectsCarousel({ projects }: { projects: Project[] }) {
   const [emblaRef, embla] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps" });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);

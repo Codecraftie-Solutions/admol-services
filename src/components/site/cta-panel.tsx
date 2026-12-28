@@ -2,12 +2,12 @@ import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
-import { site } from "@/content/site";
+import { getSettings } from "@/sanity/settings";
 
 /**
  * In-page call to action. Leads with the lowest-effort way to start: a photo on WhatsApp.
  */
-export function CtaPanel({
+export async function CtaPanel({
   title,
   body,
   label = "Use the contact form",
@@ -18,6 +18,7 @@ export function CtaPanel({
   label?: string;
   image?: string;
 }) {
+  const contact = await getSettings();
   return (
     <section className="container-page pb-20 lg:pb-28">
       <div className="grid overflow-hidden rounded-[1.75rem] bg-ink text-white lg:grid-cols-12">
@@ -29,7 +30,7 @@ export function CtaPanel({
           </div>
           <div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={site.whatsapp} external>
+              <ButtonLink href={contact.whatsapp} external>
                 <MessageCircle aria-hidden className="size-4" />
                 Send photos on WhatsApp
               </ButtonLink>
@@ -39,8 +40,8 @@ export function CtaPanel({
             </div>
             <p className="mt-6 font-mono text-xs text-white/50">
               Or call{" "}
-              <a href={site.phones[0].href} className="text-white underline-offset-2 hover:underline">
-                {site.phones[0].display}
+              <a href={contact.phones[0].href} className="text-white underline-offset-2 hover:underline">
+                {contact.phones[0].display}
               </a>
             </p>
           </div>

@@ -7,7 +7,7 @@ import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { GeoTag } from "@/components/ui/geo-tag";
-import { projects } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { site } from "@/content/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,8 +21,7 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
-export function Hero() {
-  const featured = projects[0];
+export function Hero({ featured }: { featured: Project }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
@@ -99,7 +98,7 @@ export function Hero() {
             >
               <div className="flex items-center gap-4">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-xl">
-                  <Image src="/images/projects/kano-solar-hero.jpeg" alt="" fill sizes="80px" className="object-cover" />
+                  <Image src={featured.cover} alt="" fill sizes="80px" className="object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-[10px] tracking-[0.14em] text-brand-600 uppercase">You&apos;re looking at</p>

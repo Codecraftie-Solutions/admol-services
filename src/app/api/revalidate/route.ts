@@ -8,7 +8,7 @@ type WebhookPayload = { _type?: string; slug?: { current?: string } };
  * Sanity webhook → refresh cached blog content on publish/unpublish.
  * Configure in sanity.io/manage → API → Webhooks:
  *   URL: https://www.admolservices.com/api/revalidate
- *   Filter: _type in ["post", "testimonial"]   Projection: { _type, slug }
+ *   Filter: _type in ["post", "testimonial", "project", "siteSettings"]   Projection: { _type, slug }
  *   Secret: same value as SANITY_REVALIDATE_SECRET
  */
 export async function POST(req: NextRequest) {
@@ -21,9 +21,16 @@ export async function POST(req: NextRequest) {
   if (!isValidSignature) {
     return NextResponse.json({ message: "Invalid signature" }, { status: 401 });
   }
-  if (body?._type === "testimonial") {
-    revalidateTag("testimonial", "max");
-    return NextResponse.json({ revalidated: true, type: "testimonial" });
+  // Each CMS type maps to the cache tag its data functions use.
+  const tagFor: Record<string, string> = {
+    testimonial: "testimonial",
+    project: "project",
+    siteSettings: "settings",
+  };
+  const tag = body?._type ? tagFor[body._type] : undefined;
+  if (tag) {
+    revalidateTag(tag, "max");
+    return NextResponse.json({ revalidated: true, type: body!._type });
   }
   if (body?._type !== "post") {
     return NextResponse.json({ message: "Ignored" }, { status: 200 });

@@ -11,6 +11,16 @@ const root = process.cwd();
 const fontDir = join(root, "node_modules/geist/dist/fonts");
 
 async function dataUrl(publicPath: string) {
+  if (/^https?:\/\//.test(publicPath)) {
+    // CMS image on the Sanity CDN: request a JPEG (the renderer can't decode WebP/AVIF).
+    const u = new URL(publicPath);
+    u.searchParams.delete("auto");
+    u.searchParams.set("fm", "jpg");
+    u.searchParams.set("w", "960");
+    const res = await fetch(u);
+    const buf = Buffer.from(await res.arrayBuffer());
+    return `data:image/jpeg;base64,${buf.toString("base64")}`;
+  }
   const buf = await readFile(join(root, "public", publicPath));
   const ext = extname(publicPath).slice(1).toLowerCase();
   const mime = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";

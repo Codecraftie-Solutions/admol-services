@@ -13,7 +13,8 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { services } from "@/content/services";
-import { documentedStates } from "@/content/gallery";
+import { getProjects, getSitesAndStates } from "@/sanity/projects";
+import { getSettings } from "@/sanity/settings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Admoltech Services Ltd. | Solar & Infrastructure Abuja",
@@ -22,7 +23,12 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [projects, { sites, states: documentedStates }, contact] = await Promise.all([
+    getProjects(),
+    getSitesAndStates(),
+    getSettings(),
+  ]);
   return (
     <>
       <JsonLd
@@ -34,14 +40,15 @@ export default function HomePage() {
           url: site.url,
           logo: `${site.url}/brand/admoltech-logo.png`,
           image: `${site.url}/images/projects/kano-solar-aerial.jpg`,
-          telephone: "+2349060704168",
-          email: site.email,
+          telephone: contact.phones[0]?.href.replace("tel:", ""),
+          email: contact.email,
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Suite B9, Abraham Plaza, Beside ABC Transport, Utako",
+            streetAddress: contact.address,
             addressLocality: "Abuja",
             addressCountry: "NG",
           },
+          ...(contact.hours && { openingHours: contact.hours }),
           founder: { "@type": "Person", name: "Ademola Adedeji", jobTitle: "Founder & CEO" },
           areaServed: [
             { "@type": "Country", name: "Nigeria" },
@@ -49,19 +56,19 @@ export default function HomePage() {
           ],
           knowsAbout: services.map((s) => s.name),
           identifier: { "@type": "PropertyValue", propertyID: "CAC RC", value: "8095737" },
-          sameAs: site.social.map((s) => s.href),
+          sameAs: contact.social.map((s) => s.href),
           makesOffer: services.map((s) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
           })),
         }}
       />
-      <Hero />
-      <SiteMarquee />
+      <Hero featured={projects[0]} />
+      <SiteMarquee sites={sites} />
       <AboutStats />
       <Solutions />
       <Process />
-      <ProjectsCarousel />
+      <ProjectsCarousel projects={projects} />
       <FieldLogistics />
       <MediaSection />
       <Insights />

@@ -5,6 +5,7 @@ import { BadgeCheck, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { ContactForm } from "./contact-form";
 import { site } from "@/content/site";
+import { getSettings } from "@/sanity/settings";
 import { billboard } from "@/content/media";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
@@ -15,12 +16,13 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getSettings();
   const details = [
     {
       icon: Phone,
       label: "Call us",
-      content: site.phones.map((p) => (
+      content: contact.phones.map((p) => (
         <a key={p.href} href={p.href} className="block hover:text-brand-600">
           {p.display}
         </a>
@@ -30,7 +32,7 @@ export default function ContactPage() {
       icon: MessageCircle,
       label: "WhatsApp",
       content: (
-        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600">
+        <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600">
           Same number, send photos
         </a>
       ),
@@ -39,12 +41,12 @@ export default function ContactPage() {
       icon: Mail,
       label: "Email",
       content: (
-        <a href={`mailto:${site.email}`} className="hover:text-brand-600">
-          {site.email}
+        <a href={`mailto:${contact.email}`} className="hover:text-brand-600">
+          {contact.email}
         </a>
       ),
     },
-    { icon: MapPin, label: "Office", content: site.address },
+    { icon: MapPin, label: "Office", content: contact.address },
     { icon: BadgeCheck, label: "Registration", content: site.rcNumber },
   ];
 

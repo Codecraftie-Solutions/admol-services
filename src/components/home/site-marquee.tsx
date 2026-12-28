@@ -11,7 +11,7 @@ import {
   useTransform,
   useVelocity,
 } from "motion/react";
-import { sites } from "@/content/sites";
+import type { Site } from "@/content/sites";
 import { ScrambleText } from "@/components/motion/scramble-text";
 import { CountUp } from "@/components/motion/count-up";
 
@@ -23,7 +23,7 @@ function wrap(min: number, max: number, v: number) {
   return ((((v - min) % range) + range) % range) + min;
 }
 
-function Row({ hidden = false }: { hidden?: boolean }) {
+function Row({ sites, hidden = false }: { sites: Site[]; hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {sites.map((s) => (
@@ -54,7 +54,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
  * Endless strip of real site locations. Drifts on its own, speeds up with scrolling and
  * reverses when scrolling up; slows (but keeps moving) on hover. Static for reduced motion.
  */
-export function SiteMarquee() {
+export function SiteMarquee({ sites }: { sites: Site[] }) {
   const reduce = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
@@ -102,8 +102,8 @@ export function SiteMarquee() {
         onPointerLeave={() => setHovered(false)}
       >
         <motion.div ref={trackRef} className="flex" style={{ x }}>
-          <Row />
-          <Row hidden />
+          <Row sites={sites} />
+          <Row sites={sites} hidden />
         </motion.div>
       </div>
     </section>

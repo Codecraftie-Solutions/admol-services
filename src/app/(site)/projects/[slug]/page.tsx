@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Gallery } from "@/components/media/gallery";
 import { ProjectCard } from "@/components/cards/project-card";
 import { CtaPanel } from "@/components/site/cta-panel";
-import { getProject, projects } from "@/content/projects";
+import { getProjectBySlug, getProjects } from "@/sanity/projects";
 import { getService } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -16,15 +16,15 @@ import { ProjectSiteMap } from "@/components/map/site-map";
 import { GeoTag } from "@/components/ui/geo-tag";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return {};
   return pageMetadata({
     title: `${project.title} in ${project.location}`,
@@ -35,7 +35,8 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const projects = await getProjects();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const service = getService(project.service);

@@ -1,9 +1,11 @@
 import { Header } from "@/components/site/header";
+import { getSettings } from "@/sanity/settings";
 import { Footer } from "@/components/site/footer";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { MotionProvider } from "@/components/motion/motion-provider";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const contact = await getSettings();
   return (
     <MotionProvider>
       <div className="flex min-h-screen flex-col">
@@ -13,7 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header />
+        <Header phone={contact.phones[0]} />
         <main id="main" className="flex-1">
           {children}
         </main>
