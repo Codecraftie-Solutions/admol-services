@@ -11,7 +11,7 @@ import { documentedStates } from "@/content/gallery";
 import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
-  title: "About Admoltech",
+  title: "About",
   description:
     "Admoltech Services Ltd. (RC 8095737) is a registered Abuja-based contractor delivering solar, security, water and infrastructure projects across Nigeria.",
   alternates: { canonical: "/about" },
