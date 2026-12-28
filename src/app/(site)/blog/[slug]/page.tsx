@@ -10,6 +10,7 @@ import { categoryLabel, formatDate, getPost, getPostSlugs } from "@/sanity/posts
 import { JsonLd } from "@/components/site/json-ld";
 import { CtaPanel } from "@/components/site/cta-panel";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 /** Placeholder keeps the build valid before any post exists (Cache Components needs ≥1 param). */
 const PLACEHOLDER = "__no-posts__";
@@ -24,14 +25,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = slug === PLACEHOLDER ? null : await getPost(slug);
   if (!post) return { title: "Article not found", robots: { index: false } };
   const image = urlFor(post.coverImage).width(1200).height(630).url();
+  const base = pageMetadata({ title: post.title, description: post.excerpt, path: `/blog/${slug}`, type: "article" });
   return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/blog/${slug}` },
+    ...base,
     openGraph: {
+      ...base.openGraph,
       type: "article",
-      title: post.title,
-      description: post.excerpt,
       publishedTime: post.publishedAt,
       images: [{ url: image, width: 1200, height: 630, alt: post.coverImage.alt }],
     },

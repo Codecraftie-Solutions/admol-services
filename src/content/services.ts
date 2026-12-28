@@ -37,7 +37,7 @@ export const services: Service[] = [
     summary: "Self-powered lights for roads, estates, bridges and campuses. No trenching, no electricity bill.",
     metaTitle: "Solar Street Light Installation in Abuja",
     metaDescription:
-      "Solar street-light supply and installation for roads, estates, bridges and campuses in Abuja and across Nigeria. Site survey, pole foundations, installation and night testing.",
+      "Solar street lights for roads, estates, bridges and campuses in Abuja and across Nigeria. Site survey, pole foundations, installation and night testing.",
     headline: "Each light carries its own power station",
     tagline: "Panel, battery and lamp on one pole. Light from dusk to dawn, with nothing to connect to the grid.",
     intro: [
@@ -79,7 +79,7 @@ export const services: Service[] = [
     summary: "Inverter and battery systems sized to what you actually need to keep running.",
     metaTitle: "Inverter Installation in Abuja",
     metaDescription:
-      "Inverter and battery installation for homes, offices and institutions in Abuja. Load assessment, inverter and battery sizing, solar charging, installation and handover.",
+      "Inverter and battery installation for homes, offices and institutions in Abuja: load assessment, system sizing, solar charging and handover.",
     headline: "Start with a list of what must stay on",
     tagline: "Hybrid inverters, battery banks and solar charging for homes, offices and institutions.",
     intro: [
@@ -163,7 +163,7 @@ export const services: Service[] = [
     summary: "Cameras placed where they'll catch faces and plates, with recording and phone viewing.",
     metaTitle: "CCTV Installation in Abuja",
     metaDescription:
-      "CCTV installation for homes, offices and commercial properties in Abuja: camera placement, cabling, recording, phone viewing and solar-powered cameras for off-grid spots.",
+      "CCTV installation for homes, offices and businesses in Abuja: camera placement, recording, phone viewing and solar cameras for off-grid gates.",
     headline: "A camera is only useful if it's in the right place",
     tagline: "Wired and solar-powered cameras, recording and remote viewing for homes, offices and sites.",
     intro: [

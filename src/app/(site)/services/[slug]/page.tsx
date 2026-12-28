@@ -14,6 +14,7 @@ import { getService, services } from "@/content/services";
 import { projects } from "@/content/projects";
 import { serviceGalleries } from "@/content/gallery";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 import { ImageReveal, Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export function generateStaticParams() {
@@ -26,16 +27,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
-    alternates: { canonical: `/services/${slug}` },
-    openGraph: {
-      title: service.metaTitle,
-      description: service.metaDescription,
-      images: [{ url: service.image, alt: service.imageAlt }],
-    },
-  };
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {

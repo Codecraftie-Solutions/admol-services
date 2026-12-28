@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
@@ -14,12 +15,12 @@ import { projects } from "@/content/projects";
 import { sites } from "@/content/sites";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Admoltech Services Ltd. (RC 8095737) is an Abuja contractor for solar lighting, backup power, boreholes, CCTV and roads, led by founder and CEO Ademola Adedeji.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Admoltech Services Ltd. | Abuja Contractor",
+  description: "Admoltech Services Ltd. (RC 8095737) is an Abuja contractor for solar lighting, backup power, boreholes, CCTV and roads, led by founder and CEO Ademola Adedeji.",
+  path: "/about",
+  absoluteTitle: true,
+});
 
 export default function AboutPage() {
   const stats = [

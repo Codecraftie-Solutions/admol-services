@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectCard } from "@/components/cards/project-card";
@@ -11,12 +12,11 @@ import { showcaseVideo } from "@/content/media";
 import { ProjectsOverviewMap } from "@/components/map/site-map";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Admoltech projects across Nigeria with photos, dates and GPS coordinates: solar PV in Kano, street lights in Osogbo and Lugbe, a road in Akwa Ibom, a transformer in Ife and a borehole in Dushekoro.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Solar, Electrical & Road Projects in Nigeria",
+  description: "Admoltech projects with photos, dates and GPS coordinates: solar PV in Kano, street lights in Osogbo and Lugbe, roads in Akwa Ibom and more.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

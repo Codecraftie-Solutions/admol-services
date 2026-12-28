@@ -9,9 +9,19 @@ import { Insights } from "@/components/home/insights";
 import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/site/json-ld";
 import { MediaSection } from "@/components/media/media-section";
+import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 import { visibleTestimonials } from "@/content/home";
 import { services } from "@/content/services";
+import { documentedStates } from "@/content/gallery";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Admoltech Services Ltd. | Solar & Infrastructure Abuja",
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
@@ -33,7 +43,13 @@ export default function HomePage() {
             addressLocality: "Abuja",
             addressCountry: "NG",
           },
-          areaServed: { "@type": "Country", name: "Nigeria" },
+          founder: { "@type": "Person", name: "Ademola Adedeji", jobTitle: "Founder & CEO" },
+          areaServed: [
+            { "@type": "Country", name: "Nigeria" },
+            ...documentedStates.map((s) => ({ "@type": "AdministrativeArea", name: s === "FCT" ? "Federal Capital Territory" : `${s} State` })),
+          ],
+          knowsAbout: services.map((s) => s.name),
+          identifier: { "@type": "PropertyValue", propertyID: "CAC RC", value: "8095737" },
           sameAs: site.social.map((s) => s.href),
           makesOffer: services.map((s) => ({
             "@type": "Offer",

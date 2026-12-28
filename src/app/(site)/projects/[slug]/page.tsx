@@ -9,6 +9,9 @@ import { ProjectCard } from "@/components/cards/project-card";
 import { CtaPanel } from "@/components/site/cta-panel";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { site } from "@/content/site";
 import { ProjectSiteMap } from "@/components/map/site-map";
 import { GeoTag } from "@/components/ui/geo-tag";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
@@ -23,13 +26,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const title = `${project.title} in ${project.location}`;
-  return {
-    title,
+  return pageMetadata({
+    title: `${project.title} in ${project.location}`,
     description: project.metaDescription,
-    alternates: { canonical: `/projects/${slug}` },
-    openGraph: { title, description: project.metaDescription, images: [{ url: project.cover, alt: project.coverAlt }] },
-  };
+    path: `/projects/${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
@@ -43,6 +44,26 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.headline,
+          description: project.metaDescription,
+          url: `${site.url}/projects/${slug}`,
+          image: photos.map((ph) => `${site.url}${ph.src}`),
+          dateCreated: project.geo.date,
+          genre: project.category,
+          creator: { "@type": "GeneralContractor", "@id": `${site.url}/#business`, name: site.name },
+          ...(service && { about: { "@type": "Service", name: service.name, url: `${site.url}/services/${service.slug}` } }),
+          contentLocation: {
+            "@type": "Place",
+            name: project.location,
+            address: { "@type": "PostalAddress", addressLocality: project.location.split(",")[0], addressCountry: "NG" },
+            geo: { "@type": "GeoCoordinates", latitude: project.geo.lat, longitude: project.geo.lng },
+          },
+        }}
+      />
       <PageHeader
         eyebrow={project.category}
         title={project.headline}

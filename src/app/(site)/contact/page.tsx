@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { BadgeCheck, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
@@ -7,12 +8,12 @@ import { site } from "@/content/site";
 import { billboard } from "@/content/media";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Admoltech Services Ltd. in Utako, Abuja for solar street lights, inverters, solar boreholes, CCTV, roads and general contracting. Call +234 906 070 4168.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Admoltech Services Ltd. | Abuja, Nigeria",
+  description: "Contact Admoltech in Utako, Abuja about solar street lights, inverters, solar boreholes, CCTV or road works. Call or WhatsApp +234 906 070 4168.",
+  path: "/contact",
+  absoluteTitle: true,
+});
 
 export default function ContactPage() {
   const details = [

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PenLine } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { PostCard } from "@/components/blog/post-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getPosts } from "@/sanity/posts";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Insights from Admoltech on solar street lighting, inverter sizing, solar boreholes, CCTV and infrastructure delivery in Nigeria.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Blog: Solar, Water & Infrastructure Guides",
+  description: "Guides from Admoltech on sizing inverters, planning solar street lighting, solar boreholes, CCTV and road works in Nigeria.",
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const posts = await getPosts();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/page-header";
 import { ServiceCard } from "@/components/cards/service-card";
 import { Process } from "@/components/home/process";
@@ -6,12 +7,11 @@ import { CtaPanel } from "@/components/site/cta-panel";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { services } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Solar street lights, inverter installation, solar-powered boreholes, CCTV, road construction and general contracting from Admoltech in Abuja, working across Nigeria.",
-  alternates: { canonical: "/services" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Solar, CCTV, Borehole & Road Services in Abuja",
+  description: "Solar street lights, inverters, solar boreholes, CCTV, road construction and general contracting from an Abuja contractor working across Nigeria.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
