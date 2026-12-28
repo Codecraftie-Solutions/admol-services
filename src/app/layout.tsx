@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
-  icons: { icon: "/brand/favicon.png" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
   verification: { google: "zkwwZ9ak7GJGw9Aj0MjV3iyvSY15mwJdTGLeULuz9GQ" },
   openGraph: {
