@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       images: [url(s.image), ...(serviceGalleries[s.slug] ?? []).map((g) => url(g.src))],
     })),
+    { url: url("/inverter-calculator"), changeFrequency: "yearly", priority: 0.8 },
+    { url: url("/maintenance-plans"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/projects"), changeFrequency: "monthly", priority: 0.8 },
     ...projects.map((p) => ({
       url: url(`/projects/${p.slug}`),

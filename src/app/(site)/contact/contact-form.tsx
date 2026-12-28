@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/analytics";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { sendEnquiry, type ContactState } from "./actions";
 import { ServiceSelect } from "./service-select";
@@ -13,6 +14,10 @@ const inputCls =
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendEnquiry, initialState);
+
+  useEffect(() => {
+    if (state.status === "success") track("enquiry_sent", { channel: "form" });
+  }, [state.status]);
 
   if (state.status === "success") {
     return (

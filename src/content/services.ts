@@ -23,6 +23,8 @@ export type Service = {
   ctaTitle: string;
   ctaBody: string;
   ctaLabel: string;
+  /** Pre-filled WhatsApp message for this service's chat button. */
+  whatsappMessage: string;
   image: string;
   imageAlt: string;
   related: string[];
@@ -67,6 +69,8 @@ export const services: Service[] = [
     ctaTitle: "Lighting a road or an estate?",
     ctaBody: "Send the location and roughly how long the stretch is. A few photos of the road help.",
     ctaLabel: "Book a site survey",
+    whatsappMessage:
+      "Hello Admoltech, I'd like a quote for solar street lights. Location: ___. Road/area length (approx.): ___ metres. I can send photos of the site.",
     image: "/images/services/solar-street-light.jpg",
     imageAlt: "Solar street light installed by Admoltech",
     related: ["inverter-installation-abuja", "solar-powered-boreholes-abuja", "cctv-installation-abuja"],
@@ -109,6 +113,8 @@ export const services: Service[] = [
     ctaTitle: "Tired of the generator?",
     ctaBody: "List what you need to keep on during an outage, and for how long. We'll tell you what that takes.",
     ctaLabel: "Get a sizing",
+    whatsappMessage:
+      "Hello Admoltech, I'd like a quote for an inverter system. Property type: ___. Things I need to keep on during outages: ___. Hours of backup needed: ___.",
     image: "/images/inverters/hybrid-inverter-lithium.jpg",
     imageAlt: "Hybrid inverter with lithium battery installed by Admoltech",
     related: ["solar-street-light-installation-abuja", "cctv-installation-abuja", "general-contracting-abuja"],
@@ -151,6 +157,8 @@ export const services: Service[] = [
     ctaTitle: "Need water on a site?",
     ctaBody: "Tell us where it is, who will use the water, and whether a borehole has already been drilled.",
     ctaLabel: "Discuss your water project",
+    whatsappMessage:
+      "Hello Admoltech, I'd like a quote for a solar-powered borehole. Location: ___. Number of people/users: ___. Is there an existing borehole? ___.",
     image: "/images/services/solar-powered-borehole.jpg",
     imageAlt: "Raised water tanks on a steel stand for a solar borehole",
     related: ["solar-street-light-installation-abuja", "road-construction-abuja", "general-contracting-abuja"],
@@ -193,6 +201,8 @@ export const services: Service[] = [
     ctaTitle: "Want eyes on your property?",
     ctaBody: "Tell us the type of property and which areas worry you most. We'll suggest a layout.",
     ctaLabel: "Book a walk-round",
+    whatsappMessage:
+      "Hello Admoltech, I'd like a quote for CCTV. Property type: ___. Areas to cover (gate, doors, parking): ___. Remote viewing on my phone? Yes/No.",
     image: "/images/services/cctv-camera-setup.jpg",
     imageAlt: "CCTV security cameras",
     related: ["inverter-installation-abuja", "solar-street-light-installation-abuja", "general-contracting-abuja"],
@@ -234,6 +244,8 @@ export const services: Service[] = [
     ctaTitle: "Have a road to build?",
     ctaBody: "Share the location, the length, and any drawings or bill of quantities you already have.",
     ctaLabel: "Send your road project",
+    whatsappMessage:
+      "Hello Admoltech, I'd like to discuss a road project. Location: ___. Approximate length: ___. I have drawings/BOQ: Yes/No.",
     image: "/images/projects/essien-udim-road-2.jpeg",
     imageAlt: "Asphalt paving on an Admoltech road project",
     related: ["general-contracting-abuja", "solar-street-light-installation-abuja", "solar-powered-boreholes-abuja"],
@@ -276,6 +288,8 @@ export const services: Service[] = [
     ctaTitle: "Planning a multi-trade project?",
     ctaBody: "Send the brief, any drawings, the location and when you need it finished.",
     ctaLabel: "Send your brief",
+    whatsappMessage:
+      "Hello Admoltech, I'd like to discuss a project. Location: ___. Scope (what needs doing): ___. Target completion date: ___.",
     image: "/images/services/general-contracting.jpg",
     imageAlt: "Building under construction with scaffolding",
     related: ["road-construction-abuja", "solar-street-light-installation-abuja", "cctv-installation-abuja"],

@@ -4,6 +4,7 @@ import { Solutions } from "@/components/home/solutions";
 import { Process } from "@/components/home/process";
 import { ProjectsCarousel } from "@/components/home/projects-carousel";
 import { FieldLogistics } from "@/components/home/field-logistics";
+import { CalculatorPromo } from "@/components/home/calculator-promo";
 import { SiteMarquee } from "@/components/home/site-marquee";
 import { Insights } from "@/components/home/insights";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
@@ -67,6 +68,7 @@ export default async function HomePage() {
       <SiteMarquee sites={sites} />
       <AboutStats />
       <Solutions />
+      <CalculatorPromo />
       <Process />
       <ProjectsCarousel projects={projects} />
       <FieldLogistics />

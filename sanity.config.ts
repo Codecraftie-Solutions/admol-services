@@ -31,6 +31,7 @@ export default defineConfig({
             S.documentTypeListItem("project").title("Projects"),
             S.documentTypeListItem("post").title("Blog posts"),
             S.documentTypeListItem("testimonial").title("Testimonials"),
+            S.documentTypeListItem("servicePlan").title("Maintenance plans"),
             S.divider(),
             S.listItem()
               .title("Site settings")

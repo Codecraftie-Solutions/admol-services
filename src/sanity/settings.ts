@@ -45,6 +45,7 @@ export async function getSettings(): Promise<ContactSettings> {
     raw = await client.fetch<Raw | null>(query);
   } catch (err) {
     console.error("[settings] Sanity fetch failed, using defaults", err);
+    cacheLife("minutes");
   }
   if (!raw) return defaultSettings;
   return {

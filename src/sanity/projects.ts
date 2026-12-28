@@ -75,6 +75,7 @@ export async function getProjects(): Promise<Project[]> {
     return raw.length ? raw.map(toProject) : staticProjects;
   } catch (err) {
     console.error("[projects] Sanity fetch failed, using built-in projects", err);
+    cacheLife("minutes");
     return staticProjects;
   }
 }

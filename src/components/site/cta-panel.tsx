@@ -3,6 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { getSettings } from "@/sanity/settings";
+import { whatsappLink } from "@/lib/whatsapp";
 
 /**
  * In-page call to action. Leads with the lowest-effort way to start: a photo on WhatsApp.
@@ -11,11 +12,14 @@ export async function CtaPanel({
   title,
   body,
   label = "Use the contact form",
+  whatsappText,
   image = "/images/field/road-street-lights-night.jpg",
 }: {
   title: string;
   body: string;
   label?: string;
+  /** Pre-filled WhatsApp message. */
+  whatsappText?: string;
   image?: string;
 }) {
   const contact = await getSettings();
@@ -30,7 +34,7 @@ export async function CtaPanel({
           </div>
           <div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={contact.whatsapp} external>
+              <ButtonLink href={whatsappLink(contact.whatsapp, whatsappText)} external>
                 <MessageCircle aria-hidden className="size-4" />
                 Send photos on WhatsApp
               </ButtonLink>

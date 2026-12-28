@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { ServiceCard } from "@/components/cards/service-card";
 import { Process } from "@/components/home/process";
@@ -35,6 +37,22 @@ export default function ServicesPage() {
             </RevealItem>
           ))}
         </RevealGroup>
+      </section>
+
+      <section className="container-page pb-20 lg:pb-28">
+        <Link
+          href="/maintenance-plans"
+          className="group flex flex-col gap-4 rounded-[1.75rem] bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        >
+          <span>
+            <span className="block font-mono text-[11px] tracking-[0.14em] text-white/55 uppercase">After installation</span>
+            <span className="mt-1 block text-2xl font-semibold tracking-tight">Maintenance plans</span>
+            <span className="mt-1 block text-sm text-white/65">Scheduled visits for inverters, boreholes, street lights and CCTV.</span>
+          </span>
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-brand-500 px-5 py-3 text-sm font-medium sm:self-center">
+            See the plans <ArrowUpRight aria-hidden className="size-4" />
+          </span>
+        </Link>
       </section>
 
       <div className="border-t border-line">

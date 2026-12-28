@@ -12,6 +12,8 @@ const company = [
   { label: "About Admoltech", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
+  { label: "Inverter calculator", href: "/inverter-calculator" },
+  { label: "Maintenance plans", href: "/maintenance-plans" },
   { label: "Contact", href: "/contact" },
 ];
 

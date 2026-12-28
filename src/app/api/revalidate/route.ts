@@ -8,7 +8,7 @@ type WebhookPayload = { _type?: string; slug?: { current?: string } };
  * Sanity webhook → refresh cached blog content on publish/unpublish.
  * Configure in sanity.io/manage → API → Webhooks:
  *   URL: https://www.admolservices.com/api/revalidate
- *   Filter: _type in ["post", "testimonial", "project", "siteSettings"]   Projection: { _type, slug }
+ *   Filter: _type in ["post", "testimonial", "project", "siteSettings", "servicePlan"]   Projection: { _type, slug }
  *   Secret: same value as SANITY_REVALIDATE_SECRET
  */
 export async function POST(req: NextRequest) {
@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     testimonial: "testimonial",
     project: "project",
     siteSettings: "settings",
+    servicePlan: "plan",
   };
   const tag = body?._type ? tagFor[body._type] : undefined;
   if (tag) {

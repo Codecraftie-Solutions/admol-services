@@ -15,6 +15,7 @@ import { getProjects } from "@/sanity/projects";
 import { serviceGalleries } from "@/content/gallery";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
+import { CalculatorPromo } from "@/components/home/calculator-promo";
 import { ImageReveal, Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export function generateStaticParams() {
@@ -125,6 +126,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
+      {slug === "inverter-installation-abuja" && <CalculatorPromo />}
+
       {/* Gallery */}
       {gallery.length > 0 && (
         <section className="container-page py-20 lg:py-28">
@@ -169,6 +172,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="mt-4 text-base leading-relaxed text-muted">{service.applications}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
+            {["inverter-installation-abuja", "solar-powered-boreholes-abuja", "solar-street-light-installation-abuja", "cctv-installation-abuja"].includes(slug) && (
+              <Link
+                href="/maintenance-plans"
+                className="group mb-8 flex items-center justify-between gap-4 rounded-xl bg-brand-50 p-4 ring-1 ring-brand-100"
+              >
+                <span>
+                  <span className="block text-sm font-medium">Keep it running: maintenance plans</span>
+                  <span className="mt-0.5 block text-xs text-muted">Scheduled visits after installation</span>
+                </span>
+                <ArrowUpRight aria-hidden className="size-5 text-brand-600" />
+              </Link>
+            )}
             <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Often paired with</p>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {related.map((r) => (
@@ -190,7 +205,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <CtaPanel title={service.ctaTitle} body={service.ctaBody} label={service.ctaLabel} />
+      <CtaPanel
+        title={service.ctaTitle}
+        body={service.ctaBody}
+        label={service.ctaLabel}
+        whatsappText={service.whatsappMessage}
+      />
     </>
   );
 }

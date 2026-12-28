@@ -1,5 +1,7 @@
 import { Header } from "@/components/site/header";
 import { getSettings } from "@/sanity/settings";
+import { Analytics } from "@vercel/analytics/next";
+import { ContactClickTracker } from "@/components/site/contact-click-tracker";
 import { Footer } from "@/components/site/footer";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -21,6 +23,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </main>
         <Footer />
         <WhatsAppButton />
+        <ContactClickTracker />
+        <Analytics />
       </div>
     </MotionProvider>
   );
