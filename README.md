@@ -37,7 +37,17 @@ Placeholders to replace before launch are in `src/content/home.ts` (testimonials
 
 ## Deploy (Vercel)
 
-1. Import the repo in Vercel and add the environment variables above.
-2. In Sanity → API: add `https://www.admolservices.com` (and the Vercel preview domain) as CORS origins with credentials, so `/studio` works.
-3. In Sanity → API → Webhooks: POST `https://www.admolservices.com/api/revalidate`, filter `_type == "post"`, projection `{ _type, slug }`, secret = `SANITY_REVALIDATE_SECRET`.
-4. Point the domain at Vercel. Legacy `*.html` URLs 301-redirect to the new routes (`next.config.ts`).
+The repo (`Codecraftie-Solutions/admol-services`) is connected to the Vercel project
+`admol-services` (team Codecraftie):
+
+- **Push to `main`** → production deploy to https://www.admolservices.com
+- **Push any other branch / open a PR** → preview deployment (behind Vercel login)
+
+Environment variables live in Vercel (Production unless noted): `RESEND_API_KEY`,
+`SANITY_REVALIDATE_SECRET`, `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`
+(Production + Preview).
+
+Domains: `www.admolservices.com` points at Vercel via a CNAME in the cPanel Zone Editor at
+QServers. The bare `admolservices.com` (and email) stays on the cPanel host, whose
+`public_html/.htaccess` 301-redirects to `www`. Do not move the bare domain's A/MX records
+without migrating email first.
