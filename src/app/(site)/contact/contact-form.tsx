@@ -2,8 +2,8 @@
 
 import { useActionState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { services } from "@/content/services";
 import { sendEnquiry, type ContactState } from "./actions";
+import { ServiceSelect } from "./service-select";
 import { cn } from "@/lib/cn";
 
 const initialState: ContactState = { status: "idle", message: "" };
@@ -49,15 +49,7 @@ export function ContactForm() {
         <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={v.phone} className={inputCls} />
       </Field>
       <Field label="Service required" htmlFor="service">
-        <select id="service" name="service" defaultValue={v.service ?? ""} className={inputCls}>
-          <option value="">Select a service</option>
-          {services.map((s) => (
-            <option key={s.slug} value={s.name}>
-              {s.name}
-            </option>
-          ))}
-          <option value="Other">Something else</option>
-        </select>
+        <ServiceSelect id="service" name="service" defaultValue={v.service ?? ""} />
       </Field>
       <Field label="Project details" error={err.message} htmlFor="message" className="sm:col-span-2">
         <textarea id="message" name="message" rows={6} required defaultValue={v.message}
