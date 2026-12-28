@@ -9,6 +9,8 @@ import { ProjectCard } from "@/components/cards/project-card";
 import { CtaPanel } from "@/components/site/cta-panel";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
+import { ProjectSiteMap } from "@/components/map/site-map";
+import { GeoTag } from "@/components/ui/geo-tag";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export function generateStaticParams() {
@@ -52,6 +54,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         image={project.cover}
         imageAlt={project.coverAlt}
         geo={project.geo}
+        transitionName={`project-${project.slug}`}
       />
 
       {/* Facts */}
@@ -75,7 +78,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <h3 className="mt-10 text-xl font-semibold">{project.scopeTitle}</h3>
             <p className="mt-3 text-base leading-relaxed text-muted">{project.scopeBody}</p>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+          <Reveal delay={0.1} className="space-y-4 lg:col-span-5 lg:col-start-8">
+            <figure className="rounded-[var(--radius-card)] p-4 ring-1 ring-line sm:p-6">
+              <figcaption className="flex items-center justify-between gap-4">
+                <span className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Site location</span>
+                <GeoTag geo={project.geo} />
+              </figcaption>
+              <ProjectSiteMap slug={project.slug} className="mt-4" />
+              <p className="mt-2 text-xs text-muted">
+                Grey dots are other sites our crews have photographed.
+              </p>
+            </figure>
             <div className="rounded-[var(--radius-card)] bg-surface p-6 sm:p-8">
               <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">What we did</p>
               <ul className="mt-5 space-y-4">

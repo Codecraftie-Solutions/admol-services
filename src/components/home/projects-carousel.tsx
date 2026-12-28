@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
@@ -55,6 +56,7 @@ export function ProjectsCarousel() {
                   href={`/projects/${p.slug}`}
                   className="group block overflow-hidden rounded-[var(--radius-card)] bg-ink-soft"
                 >
+                  <ViewTransition name={`project-${p.slug}`} share="morph" default="none">
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <Image
                       src={p.cover}
@@ -70,6 +72,7 @@ export function ProjectsCarousel() {
                       <ArrowUpRight aria-hidden className="size-4" />
                     </span>
                   </div>
+                  </ViewTransition>
                   <div className="p-5">
                     <h3 className="text-lg font-semibold">{p.title}</h3>
                     <p className="mt-1 flex items-center gap-1.5 text-sm text-white/60">

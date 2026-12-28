@@ -8,6 +8,7 @@ import { CtaPanel } from "@/components/site/cta-panel";
 import { projects } from "@/content/projects";
 import { documentedStates, fieldGallery } from "@/content/gallery";
 import { showcaseVideo } from "@/content/media";
+import { ProjectsOverviewMap } from "@/components/map/site-map";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
@@ -26,6 +27,22 @@ export default function ProjectsPage() {
         description={`Each project lists where and when the photos were taken, straight from our crew's GPS camera. ${documentedStates.length} states so far: ${documentedStates.join(", ")}.`}
         crumbs={[{ label: "Projects", href: "/projects" }]}
       />
+
+      <section className="container-page pb-20 lg:pb-28">
+        <div className="grid items-center gap-10 rounded-[1.75rem] bg-surface p-6 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              layout="stack"
+              eyebrow="Where we've worked"
+              title="From Kano to Akwa Ibom"
+              aside="Green pins are the projects below. Hover a pin to see the place, click to open the project. Grey dots are other sites with GPS-stamped photos."
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <ProjectsOverviewMap className="mx-auto max-w-xl" />
+          </div>
+        </div>
+      </section>
 
       <section className="container-page pb-20 lg:pb-28">
         <RevealGroup className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

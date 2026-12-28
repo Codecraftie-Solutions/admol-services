@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ChevronRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { JsonLd } from "@/components/site/json-ld";
@@ -20,6 +21,7 @@ export function PageHeader({
   image,
   imageAlt = "",
   geo,
+  transitionName,
   children,
 }: {
   eyebrow?: string;
@@ -29,9 +31,24 @@ export function PageHeader({
   image?: string;
   imageAlt?: string;
   geo?: Geo;
+  /** Shared-element name so a matching card image morphs into this header image. */
+  transitionName?: string;
   children?: React.ReactNode;
 }) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
+  const imageCls =
+    "relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface sm:aspect-[21/9]";
+  const img = image ? (
+    <Image
+      src={image}
+      alt={imageAlt}
+      fill
+      preload
+      fetchPriority="high"
+      sizes="(min-width: 1280px) 1250px, 100vw"
+      className="object-cover"
+    />
+  ) : null;
   return (
     <section className="container-page pt-8 pb-12 lg:pt-12 lg:pb-16">
       <JsonLd
@@ -82,17 +99,16 @@ export function PageHeader({
       </div>
 
       {image && (
-        <ImageReveal radius="1.75rem" delay={0.15} className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface sm:aspect-[21/9]">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(min-width: 1280px) 1250px, 100vw"
-            className="object-cover"
-          />
-        </ImageReveal>
+        <ViewTransition name={transitionName} share={transitionName ? "morph" : undefined} default="none">
+          {transitionName ? (
+            // Morph target: no wipe of its own, so it doesn't fight the shared-element transition.
+            <div className={imageCls}>{img}</div>
+          ) : (
+            <ImageReveal radius="1.75rem" delay={0.15} className={imageCls}>
+              {img}
+            </ImageReveal>
+          )}
+        </ViewTransition>
       )}
     </section>
   );

@@ -33,7 +33,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="container-page flex h-16 items-center justify-between gap-6 lg:h-[72px]">
         <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
           <Image

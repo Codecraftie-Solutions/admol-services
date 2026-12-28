@@ -30,7 +30,20 @@ export function Process() {
             </p>
           </Reveal>
 
-          <ul className="mt-10 border-t border-line">
+          <div className="mt-10 flex items-center gap-4">
+            <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
+              <motion.div
+                className="h-full origin-left rounded-full bg-brand-500"
+                initial={false}
+                animate={{ scaleX: open < 0 ? 0 : (open + 1) / process.length }}
+                transition={{ duration: 0.6, ease: EASE }}
+              />
+            </div>
+            <p className="font-mono text-[11px] text-muted tabular-nums" aria-live="polite">
+              {open < 0 ? "0" : open + 1} / {process.length}
+            </p>
+          </div>
+          <ul className="mt-2">
             {process.map((step, i) => {
               const isOpen = open === i;
               return (

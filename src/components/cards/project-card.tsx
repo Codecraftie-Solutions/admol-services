@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { GeoTag } from "@/components/ui/geo-tag";
@@ -7,6 +8,7 @@ import { GeoTag } from "@/components/ui/geo-tag";
 export function ProjectCard({ project, sizes }: { project: Project; sizes: string }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
+      <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-surface">
         <Image
           src={project.cover}
@@ -22,6 +24,7 @@ export function ProjectCard({ project, sizes }: { project: Project; sizes: strin
           <ArrowUpRight aria-hidden className="size-4" />
         </span>
       </div>
+      </ViewTransition>
       <h3 className="mt-4 text-lg font-semibold tracking-tight group-hover:text-brand-600">
         {project.title}
       </h3>

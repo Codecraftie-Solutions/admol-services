@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
+import { RollingNumber } from "@/components/motion/rolling-number";
 import { services } from "@/content/services";
 
 const company = [
@@ -24,7 +25,7 @@ export function Footer() {
           href={site.phones[0].href}
           className="group mt-4 inline-flex items-baseline gap-4 text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
         >
-          {site.phones[0].display}
+          <RollingNumber text={site.phones[0].display} />
           <ArrowUpRight
             aria-hidden
             className="size-8 shrink-0 text-sun-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12"
