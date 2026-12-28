@@ -10,6 +10,7 @@ import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/site/json-ld";
 import { MediaSection } from "@/components/media/media-section";
 import { site } from "@/content/site";
+import { visibleTestimonials } from "@/content/home";
 import { services } from "@/content/services";
 
 export default function HomePage() {
@@ -49,7 +50,7 @@ export default function HomePage() {
       <FieldLogistics />
       <MediaSection />
       <Insights />
-      <Testimonials />
+      <Testimonials testimonials={visibleTestimonials()} />
     </>
   );
 }

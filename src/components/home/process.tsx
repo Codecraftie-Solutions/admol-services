@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
-import { process } from "@/content/home";
+import { processSteps } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -35,16 +35,16 @@ export function Process() {
               <motion.div
                 className="h-full origin-left rounded-full bg-brand-500"
                 initial={false}
-                animate={{ scaleX: open < 0 ? 0 : (open + 1) / process.length }}
+                animate={{ scaleX: open < 0 ? 0 : (open + 1) / processSteps.length }}
                 transition={{ duration: 0.6, ease: EASE }}
               />
             </div>
             <p className="font-mono text-[11px] text-muted tabular-nums" aria-live="polite">
-              {open < 0 ? "0" : open + 1} / {process.length}
+              {open < 0 ? "0" : open + 1} / {processSteps.length}
             </p>
           </div>
           <ul className="mt-2">
-            {process.map((step, i) => {
+            {processSteps.map((step, i) => {
               const isOpen = open === i;
               return (
                 <li key={step.title} className="border-b border-line">

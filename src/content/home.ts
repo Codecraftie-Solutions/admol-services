@@ -1,12 +1,11 @@
 /**
  * Home-page content.
  *
- * Items marked `placeholder: true` are layout stand-ins. Replace them with real
- * quotes from Admoltech clients before launch — placeholders render with a
- * visible "Sample" badge so they can't ship unnoticed.
+ * Testimonials marked `draft: true` are stand-ins until real client quotes arrive.
+ * They show a "Draft" badge and never render on the production deploy.
  */
 
-export const process = [
+export const processSteps = [
   {
     title: "We visit the site",
     body: "Someone from our team goes out, measures, takes photos and talks to whoever will use the system. We don't size anything from a phone call.",
@@ -65,20 +64,44 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  placeholder?: boolean;
+  service: string;
+  /**
+   * Drafts are written to fill the layout until real client quotes arrive.
+   * They render locally and on Vercel preview deploys, but are filtered out of the
+   * production site (see `visibleTestimonials`), so invented quotes can't go live.
+   */
+  draft?: boolean;
 };
 
 export const testimonials: Testimonial[] = [
   {
-    quote: "Client quote goes here. Ask for one specific detail: what changed after the job, such as water at the taps every evening, or the road lit all night.",
-    name: "Client name",
-    role: "Role, organisation, location",
-    placeholder: true,
+    quote:
+      "Before the lights went up, residents wouldn't use the back road after seven. Admoltech walked the whole stretch with us, showed us where every pole would stand, and kept to the schedule they gave us. Every light still comes on at dusk.",
+    name: "Client name to confirm",
+    role: "Estate manager, Abuja",
+    service: "Solar street lights",
+    draft: true,
   },
   {
-    quote: "Second client quote. Short and in the client's own words works best.",
-    name: "Client name",
-    role: "Role, organisation, location",
-    placeholder: true,
+    quote:
+      "They began with a list of what we couldn't afford to lose power on: the vaccine fridge, the lab computer, the ward lights. The system they sized has carried us through every outage since, and the generator mostly sits idle now.",
+    name: "Client name to confirm",
+    role: "Practice manager, private clinic",
+    service: "Inverter installation",
+    draft: true,
+  },
+  {
+    quote:
+      "We used to buy water by the jerrycan. Now the tank fills while the sun is up and the taps still run in the evening. The crew also showed two of our young men how to check the panels and the pump.",
+    name: "Client name to confirm",
+    role: "Community development chair, FCT",
+    service: "Solar-powered borehole",
+    draft: true,
   },
 ];
+
+/** Hides draft quotes on the live site; shows them locally and on preview deploys. */
+export function visibleTestimonials() {
+  const isLive = process.env.VERCEL_ENV === "production";
+  return isLive ? testimonials.filter((t) => !t.draft) : testimonials;
+}

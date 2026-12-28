@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { testimonials } from "@/content/home";
+import type { Testimonial } from "@/content/home";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 
-export function Testimonials() {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const [i, setI] = useState(0);
   if (testimonials.length === 0) return null;
   const t = testimonials[i];
@@ -31,11 +31,16 @@ export function Testimonials() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="pt-10"
           >
-            {t.placeholder && (
-              <p className="mb-6 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-                Sample: replace with a real client quote
-              </p>
-            )}
+            <div className="mb-6 flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-brand-50 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-brand-700 uppercase">
+                {t.service}
+              </span>
+              {t.draft && (
+                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+                  Draft: hidden on the live site until replaced
+                </span>
+              )}
+            </div>
             <blockquote aria-live="polite" className="text-2xl leading-snug font-medium tracking-tight text-balance sm:text-3xl">
               “{t.quote}”
             </blockquote>
