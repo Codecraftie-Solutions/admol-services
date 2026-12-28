@@ -27,7 +27,7 @@ export function Footer() {
           {site.phones[0].display}
           <ArrowUpRight
             aria-hidden
-            className="size-8 shrink-0 text-brand-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12"
+            className="size-8 shrink-0 text-sun-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12"
           />
         </a>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/60">

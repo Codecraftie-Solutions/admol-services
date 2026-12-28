@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand — Admoltech blue */
-  --color-brand-50: #eef6fe;
-  --color-brand-100: #d9ebfd;
-  --color-brand-200: #b3d7fb;
-  --color-brand-400: #4aa0ee;
-  --color-brand-500: #1583e9;
-  --color-brand-600: #0f6dc6;
-  --color-brand-700: #0b56a0;
-  --color-navy: #003366;
+  /*
+   * Brand palette, sampled from the Admoltech logo.
+   * Green (wordmark) is primary. 500 is a shade darker than the logo's #009640 so white
+   * button text passes WCAG AA (4.8:1); 400 is the exact logo green, for dark backgrounds.
+   */
+  --color-brand-50: #e8f6ee;
+  --color-brand-100: #c9ebd6;
+  --color-brand-200: #94d6ae;
+  --color-brand-400: #009640;
+  --color-brand-500: #00853a;
+  --color-brand-600: #007a35;
+  --color-brand-700: #006e30;
+
+  /* "C" of the logo mark. Decorative only on light backgrounds (1.3:1 on white). */
+  --color-sun-300: #fdea4d;
+  --color-sun-400: #fce000;
+  --color-sun-500: #e6c800;
+
+  /* "A" of the logo mark. */
+  --color-sky-400: #00a3ec;
+  --color-sky-600: #0080bb;
 
   /* Neutrals */
   --color-ink: #0b0f17;

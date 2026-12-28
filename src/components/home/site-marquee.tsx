@@ -12,6 +12,8 @@ import {
   useVelocity,
 } from "motion/react";
 import { sites } from "@/content/sites";
+import { ScrambleText } from "@/components/motion/scramble-text";
+import { CountUp } from "@/components/motion/count-up";
 
 /** Pixels per second when the page is still. */
 const BASE_SPEED = 70;
@@ -31,13 +33,15 @@ function Row({ hidden = false }: { hidden?: boolean }) {
             <span className="text-muted">, {s.state}</span>
           </span>
           {s.geo && (
-            <span className="font-mono text-[11px] text-muted">
-              {s.geo.lat.toFixed(3)}°N {s.geo.lng.toFixed(3)}°E
-            </span>
+            <ScrambleText
+              className="font-mono text-[11px] text-muted"
+              text={`${s.geo.lat.toFixed(3)}°N ${s.geo.lng.toFixed(3)}°E`}
+              duration={1200}
+            />
           )}
           {/* GPS "ping" separator */}
           <span aria-hidden className="relative ml-7 grid size-2.5 place-items-center">
-            <span className="absolute inset-0 animate-ping rounded-full motion-reduce:animate-none bg-brand-500/50" />
+            <span className="absolute -inset-0.5 animate-ping rounded-full bg-sun-400 motion-reduce:animate-none" />
             <span className="size-1.5 rounded-full bg-brand-500" />
           </span>
         </li>
@@ -83,12 +87,14 @@ export function SiteMarquee() {
       <div className="container-page mb-4 flex items-center justify-between gap-4">
         <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
           <span aria-hidden className="relative grid size-2 place-items-center">
-            <span className="absolute inset-0 animate-ping rounded-full motion-reduce:animate-none bg-emerald-500/60" />
-            <span className="size-1.5 rounded-full bg-emerald-500" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-brand-400/60 motion-reduce:animate-none" />
+            <span className="size-1.5 rounded-full bg-brand-400" />
           </span>
           Sites on record
         </p>
-        <p className="font-mono text-[11px] text-muted">{sites.length} locations · GPS-stamped</p>
+        <p className="font-mono text-[11px] text-muted">
+          <CountUp value={sites.length} /> locations · GPS-stamped
+        </p>
       </div>
       <div
         className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"

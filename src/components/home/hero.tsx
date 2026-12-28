@@ -58,14 +58,25 @@ export function Hero() {
               variants={rise}
               className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-white/70 uppercase"
             >
-              <span aria-hidden className="size-1.5 bg-brand-400" />
+              <span aria-hidden className="size-1.5 bg-sun-400" />
               {site.rcNumber} · Utako, Abuja
             </motion.p>
             <motion.h1
               variants={rise}
               className="mt-6 text-4xl leading-[1.04] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[4.25rem]"
             >
-              We install solar, water and road infrastructure across Nigeria.
+              We install{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10">solar, water and road</span>
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-[0.06em] -z-0 h-[0.14em] origin-left rounded-full bg-sun-400"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
+                />
+              </span>{" "}
+              infrastructure across Nigeria.
             </motion.h1>
             <motion.p variants={rise} className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
               Every project on this site comes with the GPS stamp from the day our crew was there.

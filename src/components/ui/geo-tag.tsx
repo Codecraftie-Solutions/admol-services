@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { ScrambleText } from "@/components/motion/scramble-text";
 
 export type Geo = { lat: number; lng: number; date?: string };
 
@@ -33,12 +34,12 @@ export function GeoTag({
   const coords = `${fmt(geo.lat, "N", "S")}, ${fmt(geo.lng, "E", "W")}`;
   const content = (
     <>
-      <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0">
+      <svg aria-hidden viewBox="0 0 16 16" className={cn("size-3 shrink-0", tone === "dark" ? "text-sky-600" : "text-sky-400")}>
         <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
         <circle cx="8" cy="8" r="2" fill="currentColor" />
         <path d="M8 0v3M8 13v3M0 8h3M13 8h3" stroke="currentColor" strokeWidth="1.2" />
       </svg>
-      <span>{coords}</span>
+      <ScrambleText text={coords} />
       {geo.date && (
         <>
           <span aria-hidden className="opacity-40">

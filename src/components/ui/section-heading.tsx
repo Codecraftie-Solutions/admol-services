@@ -19,7 +19,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 bg-brand-500" />
+      <span aria-hidden className={cn("size-1.5", tone === "dark" ? "bg-brand-500" : "bg-sun-400")} />
       {children}
     </p>
   );
