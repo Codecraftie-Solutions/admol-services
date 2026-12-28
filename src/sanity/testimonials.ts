@@ -23,5 +23,11 @@ export async function getTestimonials(): Promise<CmsTestimonial[]> {
   cacheTag("testimonial");
   cacheLife("hours");
   if (!client) return [];
-  return client.fetch<CmsTestimonial[]>(query);
+  try {
+    return await client.fetch<CmsTestimonial[]>(query);
+  } catch (err) {
+    console.error("[testimonials] Sanity fetch failed", err);
+    cacheLife("minutes");
+    return [];
+  }
 }

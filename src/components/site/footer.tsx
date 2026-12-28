@@ -28,12 +28,12 @@ export async function Footer() {
         </p>
         <a
           href={contact.phones[0].href}
-          className="group mt-4 inline-flex items-baseline gap-4 text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+          className="group mt-4 inline-flex max-w-full items-baseline gap-2 text-[1.85rem] leading-tight font-semibold tracking-tight min-[400px]:text-4xl sm:gap-4 sm:text-6xl lg:text-7xl"
         >
           <RollingNumber text={contact.phones[0].display} />
           <ArrowUpRight
             aria-hidden
-            className="size-8 shrink-0 text-sun-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12"
+            className="size-6 shrink-0 text-sun-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 min-[400px]:size-8 sm:size-12"
           />
         </a>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/60">
@@ -117,7 +117,7 @@ export async function Footer() {
         </FooterCol>
       </div>
 
-      <div className="container-page flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row sm:justify-between">
+      <div className="container-page flex flex-col gap-2 border-t border-white/10 pt-6 pb-20 text-xs text-white/40 sm:flex-row sm:justify-between sm:pb-6">
         <p>
           © <CopyrightYear /> {site.name} All rights reserved.
         </p>

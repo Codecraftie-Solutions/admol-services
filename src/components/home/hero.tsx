@@ -65,16 +65,15 @@ export function Hero({ featured }: { featured: Project }) {
               className="mt-6 text-4xl leading-[1.04] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[4.25rem]"
             >
               We install{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10">solar, water and road</span>
-                <motion.span
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-[0.06em] -z-0 h-[0.14em] origin-left rounded-full bg-sun-400"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
-                />
-              </span>{" "}
+              {/* Inline background underline: wraps line by line on narrow screens. */}
+              <motion.span
+                className="bg-gradient-to-r from-sun-400 to-sun-400 bg-no-repeat [box-decoration-break:clone] [background-position:0_92%]"
+                initial={{ backgroundSize: "0% 0.12em" }}
+                animate={{ backgroundSize: "100% 0.12em" }}
+                transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
+              >
+                solar, water and road
+              </motion.span>{" "}
               infrastructure across Nigeria.
             </motion.h1>
             <motion.p variants={rise} className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">

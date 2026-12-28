@@ -155,11 +155,11 @@ Location: ___
 Please advise and send a quote.`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       {/* Inputs */}
-      <div className="rounded-[1.75rem] bg-surface p-6 sm:p-10 lg:col-span-7">
+      <div className="min-w-0 rounded-[1.75rem] bg-surface p-5 sm:p-10 lg:col-span-7">
         <Step n="01" title="Where do you start?">
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {PRESETS.map((p) => (
               <li key={p.id}>
                 <button
@@ -221,7 +221,7 @@ Please advise and send a quote.`;
           {GROUPS.map((group) => (
             <div key={group} className="mt-6 first:mt-0">
               <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">{group}</p>
-              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {appliances
                   .filter((a) => a.group === group)
                   .map((a) => (
@@ -234,7 +234,7 @@ Please advise and send a quote.`;
       </div>
 
       {/* Result */}
-      <aside className="rounded-[1.75rem] bg-surface p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
+      <aside className="min-w-0 rounded-[1.75rem] bg-surface p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
         <span className="grid size-12 place-items-center rounded-full bg-white text-brand-600">
           <Zap aria-hidden className="size-5" />
         </span>

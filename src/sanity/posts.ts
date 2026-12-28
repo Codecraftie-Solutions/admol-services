@@ -45,7 +45,13 @@ export async function getPosts(limit = 100): Promise<PostCard[]> {
   cacheTag("post");
   cacheLife("hours");
   if (!client) return [];
-  return client.fetch<PostCard[]>(postsQuery, { limit });
+  try {
+    return await client.fetch<PostCard[]>(postsQuery, { limit });
+  } catch (err) {
+    console.error("[posts] Sanity fetch failed", err);
+    cacheLife("minutes");
+    return [];
+  }
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
@@ -53,7 +59,13 @@ export async function getPost(slug: string): Promise<Post | null> {
   cacheTag("post", `post:${slug}`);
   cacheLife("hours");
   if (!client) return null;
-  return client.fetch<Post | null>(postQuery, { slug });
+  try {
+    return await client.fetch<Post | null>(postQuery, { slug });
+  } catch (err) {
+    console.error("[posts] Sanity fetch failed", err);
+    cacheLife("minutes");
+    return null;
+  }
 }
 
 export async function getPostSlugs(): Promise<string[]> {
@@ -61,7 +73,13 @@ export async function getPostSlugs(): Promise<string[]> {
   cacheTag("post");
   cacheLife("hours");
   if (!client) return [];
-  return client.fetch<string[]>(slugsQuery);
+  try {
+    return await client.fetch<string[]>(slugsQuery);
+  } catch (err) {
+    console.error("[posts] Sanity fetch failed", err);
+    cacheLife("minutes");
+    return [];
+  }
 }
 
 export function categoryLabel(value: string) {
