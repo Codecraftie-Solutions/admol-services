@@ -1,5 +1,7 @@
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/cn";
 
+/** Survey-style label: monospaced, uppercase, with a small brand marker. */
 export function Eyebrow({
   children,
   tone = "dark",
@@ -12,25 +14,26 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "inline-flex items-center gap-2 text-xs font-medium tracking-wide",
-        tone === "dark" ? "text-muted" : "text-white/60",
+        "inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase",
+        tone === "dark" ? "text-muted" : "text-white/55",
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-brand-500" />
+      <span aria-hidden className="size-1.5 bg-brand-500" />
       {children}
     </p>
   );
 }
 
 /**
- * Two-column section header: eyebrow + title on the left, optional supporting copy on the right.
+ * Section header. `layout="split"` puts supporting copy to the right; `"stack"` keeps it under the title.
  */
 export function SectionHeading({
   eyebrow,
   title,
   aside,
   tone = "dark",
+  layout = "split",
   as: Tag = "h2",
   className,
 }: {
@@ -38,17 +41,19 @@ export function SectionHeading({
   title: React.ReactNode;
   aside?: React.ReactNode;
   tone?: "dark" | "light";
+  layout?: "split" | "stack";
   as?: "h1" | "h2";
   className?: string;
 }) {
+  const asideCls = cn("text-sm leading-relaxed", tone === "dark" ? "text-muted" : "text-white/60");
   return (
-    <div
+    <Reveal
       className={cn(
-        "grid gap-6 md:grid-cols-12 md:items-end",
+        layout === "split" ? "grid gap-6 md:grid-cols-12 md:items-end" : "max-w-2xl",
         className,
       )}
     >
-      <div className="md:col-span-7">
+      <div className={layout === "split" ? "md:col-span-7" : undefined}>
         {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
         <Tag
           className={cn(
@@ -60,15 +65,10 @@ export function SectionHeading({
         </Tag>
       </div>
       {aside && (
-        <div
-          className={cn(
-            "text-sm leading-relaxed md:col-span-4 md:col-start-9",
-            tone === "dark" ? "text-muted" : "text-white/60",
-          )}
-        >
+        <div className={cn(asideCls, layout === "split" ? "md:col-span-4 md:col-start-9" : "mt-4")}>
           {aside}
         </div>
       )}
-    </div>
+    </Reveal>
   );
 }

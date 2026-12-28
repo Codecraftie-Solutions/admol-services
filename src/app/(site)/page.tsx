@@ -3,7 +3,8 @@ import { AboutStats } from "@/components/home/about-stats";
 import { Solutions } from "@/components/home/solutions";
 import { Process } from "@/components/home/process";
 import { ProjectsCarousel } from "@/components/home/projects-carousel";
-import { WhyUs } from "@/components/home/why-us";
+import { FieldLogistics } from "@/components/home/field-logistics";
+import { SiteMarquee } from "@/components/home/site-marquee";
 import { Insights } from "@/components/home/insights";
 import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/site/json-ld";
@@ -40,11 +41,12 @@ export default function HomePage() {
         }}
       />
       <Hero />
+      <SiteMarquee />
       <AboutStats />
       <Solutions />
       <Process />
       <ProjectsCarousel />
-      <WhyUs />
+      <FieldLogistics />
       <MediaSection />
       <Insights />
       <Testimonials />

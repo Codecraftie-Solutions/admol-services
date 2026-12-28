@@ -11,10 +11,9 @@ export type Video = {
 
 export const showcaseVideo: Video = {
   src: "/videos/solar-street-lights.mp4",
-  title: "See our work in action",
-  label: "Featured solar street-light project",
-  description:
-    "A completed Admoltech solar street-light installation — dependable lighting for safer roads and public spaces.",
+  title: "A finished street-light job",
+  label: "Solar street lights",
+  description: "A short film on a completed Admoltech solar street-light installation.",
   poster: "/videos/solar-street-lights-poster.jpg",
   aspect: "video",
   durationLabel: "1:23",
@@ -23,20 +22,20 @@ export const showcaseVideo: Video = {
 export const broadcastVideos: Video[] = [
   {
     src: "/videos/nta-channel-5-feature.mp4",
-    title: "NTA Channel 5 Feature",
+    title: "NTA Channel 5 Abuja",
     label: "NTA Channel 5 Abuja",
     description:
-      "Television showcase of Admoltech solar street lights, inverter systems, boreholes, CCTV and road infrastructure delivery.",
+      "NTA's segment on our solar street lights, inverter systems, boreholes, CCTV and road work.",
     poster: "/images/field/road-street-lights-night.jpg",
     aspect: "square",
     durationLabel: "1:11",
   },
   {
     src: "/videos/ait-feature.mp4",
-    title: "AIT Media Spotlight",
+    title: "AIT",
     label: "AIT Broadcast",
     description:
-      "National broadcast spotlight highlighting our multidisciplinary engineering and contracting capabilities from Abuja.",
+      "AIT's national broadcast on the range of work our Abuja team takes on.",
     poster: "/images/field/bridge-street-light-install.jpg",
     aspect: "square",
     durationLabel: "1:18",
@@ -46,8 +45,8 @@ export const broadcastVideos: Video[] = [
 export const billboard = {
   src: "/images/projects/kubwa-billboard.jpeg",
   alt: "Admoltech Services outdoor billboard in Kubwa, FCT",
-  title: "Kubwa Outdoor Billboard",
+  title: "Our billboard in Kubwa",
   label: "Kubwa, Abuja",
   description:
-    "Visible along the Kubwa corridor in the FCT — showcasing our core solar, water and CCTV solutions and Utako office details.",
+    "On the Kubwa corridor: street lights, inverters, solar boreholes and CCTV, with our Utako office numbers.",
 };

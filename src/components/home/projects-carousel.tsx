@@ -8,6 +8,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "@/content/projects";
+import { GeoTag } from "@/components/ui/geo-tag";
+import { Reveal } from "@/components/motion/reveal";
 
 export function ProjectsCarousel() {
   const [emblaRef, embla] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps" });
@@ -36,12 +38,13 @@ export function ProjectsCarousel() {
       <div className="container-page">
         <SectionHeading
           tone="light"
-          eyebrow="Our work"
-          title="Real projects. Documented field delivery."
-          aside="Every project below is recorded on site — solar, street-lighting, road, electrical and water infrastructure."
+          eyebrow="Recent work"
+          title="Six jobs, with the photos to show for them"
+          aside="Open any project for the full photo set, the date it was shot and the coordinates. Drag or use the arrows to browse."
         />
 
-        <div className="mt-12 overflow-hidden" ref={emblaRef}>
+        <Reveal y={40} className="mt-12">
+        <div className="overflow-hidden" ref={emblaRef}>
           <ul className="-ml-4 flex touch-pan-y">
             {projects.map((p) => (
               <li
@@ -60,7 +63,7 @@ export function ProjectsCarousel() {
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink backdrop-blur">
+                    <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-ink uppercase backdrop-blur">
                       {p.category}
                     </span>
                     <span className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-brand-500 opacity-0 transition-opacity group-hover:opacity-100">
@@ -73,12 +76,16 @@ export function ProjectsCarousel() {
                       <MapPin aria-hidden className="size-3.5" />
                       {p.location}
                     </p>
+                    <div className="mt-3 border-t border-white/10 pt-3">
+                      <GeoTag geo={p.geo} tone="light" link={false} />
+                    </div>
                   </div>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
+        </Reveal>
 
         <div className="mt-10 flex items-center justify-between gap-4">
           <ButtonLink href="/projects" variant="outline-light" arrow>

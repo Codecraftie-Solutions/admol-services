@@ -2,6 +2,7 @@ import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoCard } from "@/components/media/video-card";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { billboard, broadcastVideos, showcaseVideo } from "@/content/media";
 
 /** Showcase video, broadcast features and outdoor presence. */
@@ -11,25 +12,24 @@ export function MediaSection({ showcase = true }: { showcase?: boolean }) {
       <div className="container-page">
         <SectionHeading
           tone="light"
-          eyebrow="Media & public presence"
-          title="As seen on national television and across Abuja"
-          aside="Broadcast features on NTA Channel 5 Abuja and AIT, alongside our outdoor brand presence in Kubwa, FCT."
+          eyebrow="On TV and on the road"
+          title="NTA and AIT have both covered our work"
+          aside="Press play on either broadcast clip. Our billboard stands on the Kubwa corridor in the FCT."
         />
 
         {showcase && (
-          <VideoCard
-            video={showcaseVideo}
-            tone="dark"
-            className="mt-12"
-            sizes="(min-width: 1280px) 1250px, 100vw"
-          />
+          <Reveal y={40} className="mt-12">
+            <VideoCard video={showcaseVideo} tone="dark" sizes="(min-width: 1280px) 1250px, 100vw" />
+          </Reveal>
         )}
 
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <RevealGroup as="div" className="mt-12 grid gap-8 md:grid-cols-3">
           {broadcastVideos.map((v) => (
-            <VideoCard key={v.src} video={v} tone="dark" sizes="(min-width: 768px) 33vw, 100vw" />
+            <RevealItem as="div" key={v.src}>
+              <VideoCard video={v} tone="dark" sizes="(min-width: 768px) 33vw, 100vw" />
+            </RevealItem>
           ))}
-          <figure>
+          <RevealItem as="figure">
             <div className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
               <Image
                 src={billboard.src}
@@ -47,8 +47,8 @@ export function MediaSection({ showcase = true }: { showcase?: boolean }) {
               <p className="text-base font-semibold">{billboard.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-white/60">{billboard.description}</p>
             </figcaption>
-          </figure>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   );

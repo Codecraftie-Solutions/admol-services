@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { motion } from "motion/react";
 import type { GalleryImage } from "@/content/gallery";
 import { cn } from "@/lib/cn";
 
@@ -49,7 +50,11 @@ export function Gallery({
 
   return (
     <>
-      <ul
+      <motion.ul
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
         className={cn(
           "grid grid-cols-2 gap-3 sm:gap-4",
           columns === 3 && "lg:grid-cols-3",
@@ -57,7 +62,13 @@ export function Gallery({
         )}
       >
         {images.map((img, i) => (
-          <li key={img.src}>
+          <motion.li
+            key={img.src}
+            variants={{
+              hidden: { opacity: 0, y: 24, scale: 0.97 },
+              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+            }}
+          >
             <button
               type="button"
               onClick={() => open(i)}
@@ -87,9 +98,9 @@ export function Gallery({
                 </span>
               )}
             </button>
-          </li>
+          </motion.li>
         ))}
-      </ul>
+      </motion.ul>
 
       <dialog
         ref={dialogRef}

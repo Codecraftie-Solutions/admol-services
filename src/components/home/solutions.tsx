@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { services } from "@/content/services";
 import { cn } from "@/lib/cn";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Solutions() {
   const [index, setIndex] = useState(0);
@@ -26,9 +29,9 @@ export function Solutions() {
     <section className="bg-surface py-20 lg:py-28">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Solutions"
-          title="Services for every site we work on"
-          aside="Standalone installations or part of a wider contract — each service is planned around the location, the load and how the finished system will be used."
+          eyebrow="Services"
+          title="What we install and build"
+          aside="Most jobs combine two or three of these: a borehole with its own solar supply, or street lights along a new estate road."
         />
 
         <div
@@ -48,13 +51,18 @@ export function Solutions() {
               tabIndex={i === index ? 0 : -1}
               onClick={() => setIndex(i)}
               className={cn(
-                "shrink-0 rounded-full border px-4 py-2 text-sm transition-colors",
-                i === index
-                  ? "border-ink bg-ink text-white"
-                  : "border-line bg-white text-muted hover:border-ink hover:text-ink",
+                "relative shrink-0 rounded-full px-4 py-2 text-sm transition-colors",
+                i === index ? "text-white" : "bg-white text-muted ring-1 ring-line hover:text-ink",
               )}
             >
-              {s.name}
+              {i === index && (
+                <motion.span
+                  layoutId={`${id}-pill`}
+                  className="absolute inset-0 rounded-full bg-ink"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+              <span className="relative">{s.name}</span>
             </button>
           ))}
         </div>
@@ -65,38 +73,53 @@ export function Solutions() {
           aria-labelledby={`${id}-tab-${index}`}
           className="mt-6 grid overflow-hidden rounded-[var(--radius-card)] bg-white shadow-sm ring-1 ring-line lg:grid-cols-2"
         >
-          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[440px]">
-            <Image
-              key={active.image}
-              src={active.image}
-              alt={active.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
+          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[460px]">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.div
+                key={active.image}
+                className="absolute inset-0"
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+              >
+                <Image
+                  src={active.image}
+                  alt={active.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
-          <div className="flex flex-col p-6 sm:p-10">
-            <p className="text-xs font-medium tracking-wide text-brand-600 uppercase">
-              {active.category}
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              {active.name}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{active.summary}</p>
-            <div className="mt-6">
-              <ButtonLink href={`/services/${active.slug}`} size="sm" arrow>
-                Explore {active.shortName.toLowerCase()}
-              </ButtonLink>
-            </div>
-            <ul className="mt-auto divide-y divide-line border-t border-line pt-2 text-sm">
-              {active.benefits.map((b) => (
-                <li key={b} className="flex items-center justify-between gap-4 py-3">
-                  {b}
-                  <Check aria-hidden className="size-4 shrink-0 text-brand-500" />
-                </li>
-              ))}
-            </ul>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active.slug}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="flex flex-col p-6 sm:p-10"
+            >
+              <p className="font-mono text-[11px] tracking-[0.14em] text-brand-600 uppercase">{active.category}</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{active.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{active.summary}</p>
+              <div className="mt-6">
+                <ButtonLink href={`/services/${active.slug}`} size="sm" arrow>
+                  More on {active.shortName.toLowerCase()}
+                </ButtonLink>
+              </div>
+              <ul className="mt-auto divide-y divide-line border-t border-line pt-2 text-sm">
+                {active.benefits.map((b) => (
+                  <li key={b} className="flex items-center justify-between gap-4 py-3">
+                    {b}
+                    <Check aria-hidden className="size-4 shrink-0 text-brand-500" />
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

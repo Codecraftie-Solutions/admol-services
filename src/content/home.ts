@@ -2,47 +2,62 @@
  * Home-page content.
  *
  * Items marked `placeholder: true` are layout stand-ins. Replace them with real
- * figures/quotes from Admoltech before launch — placeholders render with a
+ * quotes from Admoltech clients before launch — placeholders render with a
  * visible "Sample" badge so they can't ship unnoticed.
  */
 
 export const process = [
   {
-    title: "Site inspection & requirements",
-    body: "We begin with the site, the operational requirement and the conditions the completed system must handle — site inspection, requirement review and a technical scope matched to the intended use.",
+    title: "We visit the site",
+    body: "Someone from our team goes out, measures, takes photos and talks to whoever will use the system. We don't size anything from a phone call.",
   },
   {
-    title: "Technical design & procurement",
-    body: "Suitable materials, equipment and delivery methods are selected around the approved scope, with site-specific safety planning and procurement coordination.",
+    title: "You get a written scope",
+    body: "Equipment, quantities, timeline and cost, written down and agreed before anything is bought.",
   },
   {
-    title: "Professional installation",
-    body: "Field work is carried out under proper site supervision, with quality review at each stage before the system is commissioned.",
+    title: "Our crew installs",
+    body: "Foundations, poles, panels, cabling and equipment go in under an Admoltech supervisor. We photograph each stage with a GPS-stamped camera.",
   },
   {
-    title: "Handover & after-sales support",
-    body: "Clear handover, practical operating and maintenance guidance, and accessible technical support after delivery.",
+    title: "Handover, then support",
+    body: "We test the system with you, show you how to run it, and stay on the phone and WhatsApp afterwards.",
   },
 ];
 
-export const values = [
+/** Logistics photo story: the hard-to-reach side of the work. */
+export const logistics = [
   {
-    eyebrow: "Accountability",
-    title: "Accountable delivery",
-    body: "Registered company processes, clear project scope and practical coordination from assessment to handover.",
-    image: "/images/projects/essien-udim-road-3.jpeg",
+    src: "/images/field/fanshanu-canoe-transport.jpg",
+    alt: "Boxed light units and steel rebar loaded in a canoe",
+    place: "Fanshanu, Kaduna",
+    caption: "Light units and rebar crossed the river by canoe.",
   },
   {
-    eyebrow: "Capability",
-    title: "Technical capability",
-    body: "Installation experience across solar, electrical, water, security and supporting civil works.",
-    image: "/images/projects/ife-transformer.jpeg",
+    src: "/images/field/esa-oke-pole-foundation.jpg",
+    alt: "Concrete base for a street-light pole",
+    place: "Esa Oke, Osun",
+    caption: "Pole set in a fresh concrete base.",
+    geo: { lat: 7.753458, lng: 4.891902, date: "2024-05-03" },
   },
   {
-    eyebrow: "Support",
-    title: "Responsive support",
-    body: "Accessible guidance before installation and continued technical support after project delivery.",
-    image: "/images/services/solar-street-light-install.jpg",
+    src: "/images/field/ipetumodu-foundation-dig.jpg",
+    alt: "Crew digging a pole foundation by hand",
+    place: "Ipetumodu, Osun",
+    caption: "Foundation dug by hand.",
+    geo: { lat: 7.479654, lng: 4.40326, date: "2024-07-29" },
+  },
+  {
+    src: "/images/field/galma-poles.jpg",
+    alt: "Galvanised poles stacked on site",
+    place: "Galma, Kaduna",
+    caption: "Galvanised poles delivered and stacked.",
+  },
+  {
+    src: "/images/field/makurdi-pole-delivery.jpg",
+    alt: "Crew handling a pole and light head",
+    place: "Makurdi, Benue",
+    caption: "Pole and solar panel arriving on site.",
   },
 ];
 
@@ -55,17 +70,15 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    quote:
-      "Client testimonial goes here — a short, specific quote about the project, the result and what working with Admoltech was like.",
+    quote: "Client quote goes here. Ask for one specific detail: what changed after the job, such as water at the taps every evening, or the road lit all night.",
     name: "Client name",
-    role: "Role, Organisation",
+    role: "Role, organisation, location",
     placeholder: true,
   },
   {
-    quote:
-      "Second client testimonial goes here. Real quotes that mention a measurable outcome (hours of backup, water supply, lighting coverage) work best.",
+    quote: "Second client quote. Short and in the client's own words works best.",
     name: "Client name",
-    role: "Role, Organisation",
+    role: "Role, organisation, location",
     placeholder: true,
   },
 ];

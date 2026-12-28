@@ -12,7 +12,7 @@ export async function Insights() {
     <section className="bg-surface py-20 lg:py-28">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Insights" title="Latest from the field" className="flex-1" />
+          <SectionHeading eyebrow="Blog" title="Latest articles" className="flex-1" />
           <ButtonLink href="/blog" size="sm" arrow>
             View all posts
           </ButtonLink>

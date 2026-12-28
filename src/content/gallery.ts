@@ -15,7 +15,7 @@ export const fieldGallery: GalleryImage[] = [
   { src: "/images/field/makurdi-pole-delivery.jpg", alt: "Street-light pole and panel being handled on site", location: "Makurdi, Benue", caption: "Pole and panel delivery" },
   { src: "/images/field/faggo-solar-panels.jpg", alt: "Solar panels staged in rows before installation", location: "Faggo, Bauchi", caption: "Panel staging" },
   { src: "/images/field/galma-poles.jpg", alt: "Galvanised street-light poles delivered to site", location: "Galma, Kaduna", caption: "Galvanised poles on site" },
-  { src: "/images/field/fanshanu-canoe-transport.jpg", alt: "Street-light poles transported by canoe", location: "Fanshanu, Kaduna", caption: "Equipment moved by canoe to a riverine site" },
+  { src: "/images/field/fanshanu-canoe-transport.jpg", alt: "Boxed light units and steel rebar loaded in a canoe", location: "Fanshanu, Kaduna", caption: "Materials crossing the river by canoe" },
   { src: "/images/field/esa-oke-pole-foundation.jpg", alt: "Concrete foundation for a street-light pole", location: "Esa Oke, Osun", caption: "Pole foundation" },
   { src: "/images/field/ipetumodu-foundation-dig.jpg", alt: "Workers excavating a pole foundation", location: "Ipetumodu, Osun", caption: "Foundation excavation" },
   { src: "/images/field/bridge-street-lights.webp", alt: "Solar street lights installed along a bridge", caption: "Bridge lighting" },
@@ -37,7 +37,7 @@ export const serviceGalleries: Record<string, GalleryImage[]> = {
     { src: "/images/products/admol-solar-street-light-units-2.jpg", alt: "Admol Solar street-light units unboxed", caption: "Units ready for installation" },
     { src: "/images/services/solar-street-light-install.jpg", alt: "Solar street light mounted on a pole" },
     { src: "/images/services/solar-street-light-2.jpg", alt: "Solar street light against a clear sky" },
-    { src: "/images/field/fanshanu-canoe-transport.jpg", alt: "Street-light poles transported by canoe", location: "Fanshanu, Kaduna" },
+    { src: "/images/field/fanshanu-canoe-transport.jpg", alt: "Boxed light units and steel rebar loaded in a canoe", location: "Fanshanu, Kaduna" },
   ],
   "inverter-installation-abuja": [
     { src: "/images/inverters/hybrid-inverter-lithium.jpg", alt: "Hybrid inverter with lithium battery and charge controller", caption: "Hybrid inverter and lithium battery" },

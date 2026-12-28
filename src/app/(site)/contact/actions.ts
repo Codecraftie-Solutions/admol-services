@@ -37,7 +37,7 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   if (!values.name) fieldErrors.name = "Please tell us your name.";
   if (!EMAIL_RE.test(values.email)) fieldErrors.email = "Please provide a valid email address.";
   if (values.message.length < 10 || values.message.length > 5000)
-    fieldErrors.message = "Please describe your project in 10 to 5,000 characters.";
+    fieldErrors.message = "A sentence or two about the site and what you need, please (at least 10 characters).";
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors, values };
   }
@@ -92,6 +92,6 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
 
   return {
     status: "success",
-    message: "Thank you. Your enquiry has been sent and our team will respond shortly.",
+    message: "Your enquiry is with our team in Utako. Expect a reply during business hours.",
   };
 }

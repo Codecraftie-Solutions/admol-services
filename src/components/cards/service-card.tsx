@@ -28,13 +28,13 @@ export function ServiceCard({
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-4 text-xs text-muted">
-          <span className="font-medium text-brand-600">{service.category}</span>
-          {index !== undefined && <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>}
+          <span className="font-mono tracking-[0.12em] text-brand-600 uppercase">{service.category}</span>
+          {index !== undefined && <span className="font-mono tabular-nums">{String(index + 1).padStart(2, "0")}</span>}
         </div>
         <h3 className="mt-3 text-xl font-semibold tracking-tight">{service.name}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{service.summary}</p>
         <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium group-hover:text-brand-600">
-          Learn more <ArrowUpRight aria-hidden className="size-4" />
+          How it works <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </Link>

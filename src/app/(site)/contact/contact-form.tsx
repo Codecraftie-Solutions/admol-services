@@ -18,7 +18,7 @@ export function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-start gap-4 rounded-[var(--radius-card)] bg-brand-50 p-8">
         <CheckCircle2 aria-hidden className="size-8 text-brand-600" />
-        <p className="text-lg font-semibold">Message sent</p>
+        <p className="text-lg font-semibold">Got it. We&apos;ll be in touch.</p>
         <p className="text-sm text-muted">{state.message}</p>
       </div>
     );
@@ -61,7 +61,7 @@ export function ContactForm() {
       </Field>
       <Field label="Project details" error={err.message} htmlFor="message" className="sm:col-span-2">
         <textarea id="message" name="message" rows={6} required defaultValue={v.message}
-          placeholder="Location, what you need, and any timelines or drawings you have."
+          placeholder="Where is the site? What do you need, and by when? Mention any drawings or photos you can share."
           aria-invalid={Boolean(err.message)} aria-describedby={err.message ? "message-error" : undefined}
           className={cn(inputCls, "resize-y")} />
       </Field>
@@ -75,7 +75,7 @@ export function ContactForm() {
           {pending ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Send aria-hidden className="size-4" />}
           {pending ? "Sending…" : "Send enquiry"}
         </button>
-        <p className="text-xs text-muted">We typically respond during business hours.</p>
+        <p className="text-xs text-muted">We reply during business hours.</p>
       </div>
 
       <p aria-live="polite" className={cn("text-sm sm:col-span-2", state.status === "error" ? "text-red-600" : "sr-only")}>

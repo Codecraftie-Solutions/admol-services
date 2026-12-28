@@ -147,8 +147,8 @@ export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
         <Article params={params} />
       </Suspense>
       <CtaPanel
-        title="Have a project in mind?"
-        body="Talk to the team behind these articles — we’ll review your site and requirement."
+        title="Want this done on your site?"
+        body="The people who wrote this article also do the installs. Send us the location and a few photos."
       />
     </>
   );

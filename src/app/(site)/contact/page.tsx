@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ContactForm } from "./contact-form";
 import { site } from "@/content/site";
 import { billboard } from "@/content/media";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -29,7 +30,7 @@ export default function ContactPage() {
       label: "WhatsApp",
       content: (
         <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600">
-          Chat with our team
+          Same number, send photos
         </a>
       ),
     },
@@ -50,23 +51,25 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Tell us about your project."
-        description="Share the location and what you need. Our team will respond using the contact details you provide."
+        title="Tell us where the site is."
+        description="Fill in the form, or send a few photos and a location pin on WhatsApp. We reply during business hours."
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
 
       <section className="container-page pb-20 lg:pb-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="rounded-[1.75rem] bg-surface p-6 sm:p-10 lg:col-span-7">
-            <h2 className="text-xl font-semibold">Send an enquiry</h2>
-            <p className="mt-1 mb-8 text-sm text-muted">Fields marked as optional can be left blank.</p>
+          <Reveal className="rounded-[1.75rem] bg-surface p-6 sm:p-10 lg:col-span-7">
+            <h2 className="text-xl font-semibold">Enquiry form</h2>
+            <p className="mt-1 mb-8 text-sm text-muted">
+              The more you tell us about the site, the more useful our first reply will be.
+            </p>
             <ContactForm />
-          </div>
+          </Reveal>
 
           <aside className="lg:col-span-5">
-            <ul className="divide-y divide-line border-y border-line">
+            <RevealGroup className="divide-y divide-line border-y border-line">
               {details.map(({ icon: Icon, label, content }) => (
-                <li key={label} className="flex gap-4 py-5">
+                <RevealItem key={label} className="flex gap-4 py-5">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
                     <Icon aria-hidden className="size-4" />
                   </span>
@@ -74,9 +77,9 @@ export default function ContactPage() {
                     <p className="text-muted">{label}</p>
                     <div className="mt-1 font-medium">{content}</div>
                   </div>
-                </li>
+                </RevealItem>
               ))}
-            </ul>
+            </RevealGroup>
 
             <figure className="mt-8">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
@@ -89,7 +92,7 @@ export default function ContactPage() {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-muted">
-                Find us on the road too — our billboard along the Kubwa corridor, FCT.
+                Our billboard on the Kubwa corridor, FCT.
               </figcaption>
             </figure>
           </aside>

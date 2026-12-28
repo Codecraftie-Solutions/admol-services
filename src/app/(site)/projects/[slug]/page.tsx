@@ -9,6 +9,7 @@ import { ProjectCard } from "@/components/cards/project-card";
 import { CtaPanel } from "@/components/site/cta-panel";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -50,32 +51,33 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         ]}
         image={project.cover}
         imageAlt={project.coverAlt}
+        geo={project.geo}
       />
 
       {/* Facts */}
       <section className="container-page pb-16">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-line ring-1 ring-line md:grid-cols-3 lg:grid-cols-6">
+        <RevealGroup as="div" stagger={0.05} className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-line ring-1 ring-line md:grid-cols-3 lg:grid-cols-6">
           {project.facts.map((f) => (
-            <div key={f.label} className="bg-white p-5">
-              <dt className="text-xs text-muted">{f.label}</dt>
-              <dd className="mt-2 text-sm font-medium">{f.value}</dd>
-            </div>
+            <RevealItem as="div" key={f.label} className="bg-white p-5">
+              <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">{f.label}</p>
+              <p className="mt-2 text-sm font-medium">{f.value}</p>
+            </RevealItem>
           ))}
-        </dl>
+        </RevealGroup>
       </section>
 
       {/* Overview + scope */}
       <section className="container-page pb-20 lg:pb-28">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Project overview</h2>
+          <Reveal className="lg:col-span-6">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The job</h2>
             <p className="mt-4 text-base leading-relaxed text-muted">{project.overview}</p>
             <h3 className="mt-10 text-xl font-semibold">{project.scopeTitle}</h3>
             <p className="mt-3 text-base leading-relaxed text-muted">{project.scopeBody}</p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
             <div className="rounded-[var(--radius-card)] bg-surface p-6 sm:p-8">
-              <p className="text-sm font-medium">Work documented</p>
+              <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">What we did</p>
               <ul className="mt-5 space-y-4">
                 {project.scope.map((s) => (
                   <li key={s} className="flex gap-3 text-sm">
@@ -92,21 +94,21 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   className="group mt-8 flex items-center justify-between gap-4 rounded-xl bg-white p-4 ring-1 ring-line"
                 >
                   <span>
-                    <span className="block text-xs text-muted">Related service</span>
+                    <span className="block text-xs text-muted">The service behind this job</span>
                     <span className="mt-0.5 block font-medium group-hover:text-brand-600">{service.name}</span>
                   </span>
                   <ArrowUpRight aria-hidden className="size-5 text-muted group-hover:text-brand-600" />
                 </Link>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Gallery */}
       <section className="bg-surface py-20 lg:py-28">
         <div className="container-page">
-          <SectionHeading eyebrow="Gallery" title={project.closingTitle} aside={project.closingBody} />
+          <SectionHeading eyebrow="Photos" title={project.closingTitle} aside={project.closingBody} />
           <div className="mt-12">
             <Gallery images={photos} columns={photos.length > 4 ? 4 : 3} />
           </div>
@@ -115,19 +117,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {/* More projects */}
       <section className="container-page py-20 lg:py-28">
-        <SectionHeading eyebrow="More work" title="Other projects" />
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading eyebrow="Keep looking" title="Other projects" />
+        <RevealGroup className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((p) => (
-            <li key={p.slug}>
+            <RevealItem key={p.slug}>
               <ProjectCard project={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealGroup>
       </section>
 
       <CtaPanel
-        title="Planning similar work?"
-        body="Tell us the location and requirement — we’ll review it and arrange the next practical step."
+        title={`Need something like this in your area?`}
+        body="Send the location and a few photos. We'll tell you what it would take and when we could visit."
       />
     </>
   );

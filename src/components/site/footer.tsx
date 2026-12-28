@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
-import { ButtonLink } from "@/components/ui/button";
 
 const company = [
   { label: "About Admoltech", href: "/about" },
@@ -16,27 +15,32 @@ const company = [
 export function Footer() {
   return (
     <footer className="bg-ink text-white">
-      {/* CTA band */}
+      {/* Contact strip: the number is the call to action. */}
       <div className="container-page border-b border-white/10 py-16 lg:py-20">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Ready to start your next energy, water or infrastructure project?
-            </h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60">
-              Share your location and requirement. We will review it and arrange the next
-              practical step, from site assessment to a written proposal.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <ButtonLink href="/contact" arrow>
-              Request a quote
-            </ButtonLink>
-            <ButtonLink href={site.whatsapp} variant="outline-light" external>
-              <MessageCircle aria-hidden className="size-4" />
-              Chat on WhatsApp
-            </ButtonLink>
-          </div>
+        <p className="font-mono text-[11px] tracking-[0.14em] text-white/50 uppercase">
+          Talk to the office in Utako
+        </p>
+        <a
+          href={site.phones[0].href}
+          className="group mt-4 inline-flex items-baseline gap-4 text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+        >
+          {site.phones[0].display}
+          <ArrowUpRight
+            aria-hidden
+            className="size-8 shrink-0 text-brand-400 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12"
+          />
+        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/60">
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+            <MessageCircle aria-hidden className="size-4" />
+            WhatsApp the same number
+          </a>
+          <a href={`mailto:${site.email}`} className="hover:text-white">
+            {site.email}
+          </a>
+          <Link href="/contact" className="hover:text-white">
+            Or use the enquiry form
+          </Link>
         </div>
       </div>
 
@@ -50,7 +54,7 @@ export function Footer() {
             className="h-9 w-auto"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Solar, security, water and infrastructure solutions delivered across Nigeria.
+            Solar lighting, backup power, boreholes, CCTV and roads. Registered in Nigeria, working in seven states.
           </p>
           <p className="mt-3 text-xs text-white/40">{site.rcNumber}</p>
         </div>

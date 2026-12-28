@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonials } from "@/content/home";
+import { Eyebrow } from "@/components/ui/section-heading";
+import { Reveal } from "@/components/motion/reveal";
 
 export function Testimonials() {
   const [i, setI] = useState(0);
@@ -12,32 +15,43 @@ export function Testimonials() {
 
   return (
     <section className="container-page py-20 lg:py-28">
-      <figure className="mx-auto max-w-3xl text-center">
-        <span className="mx-auto grid size-12 place-items-center rounded-full bg-brand-50 text-brand-600">
-          <Quote aria-hidden className="size-5" />
-        </span>
-        {t.placeholder && (
-          <p className="mt-4 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-            Sample — replace with a real client quote
+      <Reveal className="mx-auto max-w-3xl">
+        <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+          <Eyebrow>From clients</Eyebrow>
+          <p className="font-mono text-xs text-muted tabular-nums">
+            {String(i + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
           </p>
-        )}
-        <blockquote
-          aria-live="polite"
-          className="mt-6 text-xl leading-relaxed font-medium tracking-tight text-balance sm:text-2xl"
-        >
-          “{t.quote}”
-        </blockquote>
-        <figcaption className="mt-6 text-sm">
-          <span className="font-medium">{t.name}</span>
-          <span className="text-muted"> · {t.role}</span>
-        </figcaption>
+        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.figure
+            key={i}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="pt-10"
+          >
+            {t.placeholder && (
+              <p className="mb-6 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+                Sample: replace with a real client quote
+              </p>
+            )}
+            <blockquote aria-live="polite" className="text-2xl leading-snug font-medium tracking-tight text-balance sm:text-3xl">
+              “{t.quote}”
+            </blockquote>
+            <figcaption className="mt-8 text-sm">
+              <span className="font-medium">{t.name}</span>
+              <span className="text-muted"> · {t.role}</span>
+            </figcaption>
+          </motion.figure>
+        </AnimatePresence>
         {testimonials.length > 1 && (
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-10 flex gap-2">
             <button
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous testimonial"
-              className="grid size-10 place-items-center rounded-full border border-line hover:border-ink"
+              className="grid size-10 place-items-center rounded-full border border-line transition-colors hover:border-ink"
             >
               <ArrowLeft aria-hidden className="size-4" />
             </button>
@@ -45,13 +59,13 @@ export function Testimonials() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next testimonial"
-              className="grid size-10 place-items-center rounded-full border border-line hover:border-ink"
+              className="grid size-10 place-items-center rounded-full border border-line transition-colors hover:border-ink"
             >
               <ArrowRight aria-hidden className="size-4" />
             </button>
           </div>
         )}
-      </figure>
+      </Reveal>
     </section>
   );
 }

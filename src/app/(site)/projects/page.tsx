@@ -8,11 +8,12 @@ import { CtaPanel } from "@/components/site/cta-panel";
 import { projects } from "@/content/projects";
 import { documentedStates, fieldGallery } from "@/content/gallery";
 import { showcaseVideo } from "@/content/media";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Documented Admoltech projects across Nigeria — solar PV, solar street lights, road construction, electrical installation and solar-powered boreholes.",
+    "Admoltech projects across Nigeria with photos, dates and GPS coordinates: solar PV in Kano, street lights in Osogbo and Lugbe, a road in Akwa Ibom, a transformer in Ife and a borehole in Dushekoro.",
   alternates: { canonical: "/projects" },
 };
 
@@ -20,42 +21,41 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our work"
-        title="Real projects, documented on site."
-        description={`GPS-stamped records of field work across ${documentedStates.length} states: ${documentedStates.join(", ")}.`}
+        eyebrow="Projects"
+        title="Work we can show you."
+        description={`Each project lists where and when the photos were taken, straight from our crew's GPS camera. ${documentedStates.length} states so far: ${documentedStates.join(", ")}.`}
         crumbs={[{ label: "Projects", href: "/projects" }]}
       />
 
       <section className="container-page pb-20 lg:pb-28">
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <li key={p.slug}>
+            <RevealItem key={p.slug}>
               <ProjectCard project={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealGroup>
       </section>
 
       <section className="bg-surface py-20 lg:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Video" title={showcaseVideo.title} />
-            <p className="mt-4 text-sm leading-relaxed text-muted">{showcaseVideo.description}</p>
+            <SectionHeading layout="stack" eyebrow="Video" title={showcaseVideo.title} aside={showcaseVideo.description} />
           </div>
-          <div className="lg:col-span-8">
+          <Reveal delay={0.1} className="lg:col-span-8">
             <VideoCard
               video={{ ...showcaseVideo, title: showcaseVideo.label }}
               sizes="(min-width: 1024px) 66vw, 100vw"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="container-page py-20 lg:py-28">
         <SectionHeading
-          eyebrow="From the field"
-          title="Site logistics, foundations and finished installations"
-          aside="More from our crews — from moving poles by canoe to commissioning lights after dark. Select any image to enlarge it."
+          eyebrow="More photos"
+          title="Deliveries, foundations and finished lights"
+          aside="From jobs that aren't written up as projects yet. Tap any photo to enlarge it."
         />
         <div className="mt-12">
           <Gallery images={fieldGallery} columns={4} />
@@ -63,8 +63,8 @@ export default function ProjectsPage() {
       </section>
 
       <CtaPanel
-        title="Have a project like these?"
-        body="Share the location and scope. We’ll arrange a site assessment and a clear proposal."
+        title="Want your site on this page next?"
+        body="Send the location and a few photos of the site. We'll tell you what the job needs and arrange a visit."
       />
     </>
   );

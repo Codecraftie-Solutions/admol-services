@@ -79,7 +79,7 @@ export function Header() {
             {site.phones[0].display}
           </a>
           <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
-            Request a quote
+            Get a quote
           </ButtonLink>
           <button
             type="button"
@@ -116,7 +116,7 @@ export function Header() {
           </ul>
           <div className="mt-8 grid gap-3">
             <ButtonLink href="/contact" arrow>
-              Request a quote
+              Get a quote
             </ButtonLink>
             <ButtonLink href={site.phones[0].href} variant="outline" external>
               Call {site.phones[0].display}

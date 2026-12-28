@@ -19,9 +19,9 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Insights"
-        title="Notes from the field."
-        description="Practical guidance on solar, backup power, water, security and infrastructure projects in Nigeria."
+        eyebrow="Blog"
+        title="What we've learned on site."
+        description="Guides on sizing inverters, planning street lighting, boreholes and more, written by the people who install them."
         crumbs={[{ label: "Blog", href: "/blog" }]}
       />
 
@@ -31,10 +31,10 @@ export default async function BlogPage() {
             <span className="grid size-12 place-items-center rounded-full bg-white text-brand-600">
               <PenLine aria-hidden className="size-5" />
             </span>
-            <h2 className="mt-6 text-xl font-semibold">First articles coming soon</h2>
+            <h2 className="mt-6 text-xl font-semibold">Nothing published yet</h2>
             <p className="mt-2 max-w-md text-sm text-muted">
-              We’re preparing guides on sizing inverter systems, planning solar street lighting and
-              more. In the meantime, see what we’ve delivered.
+              The first articles are being written. Until then, the project pages show how we
+              work, photo by photo.
             </p>
             <div className="mt-8">
               <ButtonLink href="/projects" arrow>

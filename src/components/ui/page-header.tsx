@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/section-heading";
 import { JsonLd } from "@/components/site/json-ld";
+import { Reveal, ImageReveal } from "@/components/motion/reveal";
+import { GeoTag, type Geo } from "@/components/ui/geo-tag";
 import { site } from "@/content/site";
 
 type Crumb = { label: string; href: string };
@@ -17,6 +19,7 @@ export function PageHeader({
   crumbs,
   image,
   imageAlt = "",
+  geo,
   children,
 }: {
   eyebrow?: string;
@@ -25,6 +28,7 @@ export function PageHeader({
   crumbs: Crumb[];
   image?: string;
   imageAlt?: string;
+  geo?: Geo;
   children?: React.ReactNode;
 }) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
@@ -62,22 +66,23 @@ export function PageHeader({
       </nav>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
+        <Reveal className="lg:col-span-7">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">
+          <h1 className="mt-3 text-4xl leading-[1.06] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-        </div>
+          {geo && <GeoTag geo={geo} className="mt-4" />}
+        </Reveal>
         {(description || children) && (
-          <div className="lg:col-span-4 lg:col-start-9">
+          <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9">
             {description && <p className="text-base leading-relaxed text-muted">{description}</p>}
             {children}
-          </div>
+          </Reveal>
         )}
       </div>
 
       {image && (
-        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface sm:aspect-[21/9]">
+        <ImageReveal radius="1.75rem" delay={0.15} className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface sm:aspect-[21/9]">
           <Image
             src={image}
             alt={imageAlt}
@@ -87,7 +92,7 @@ export function PageHeader({
             sizes="(min-width: 1280px) 1250px, 100vw"
             className="object-cover"
           />
-        </div>
+        </ImageReveal>
       )}
     </section>
   );

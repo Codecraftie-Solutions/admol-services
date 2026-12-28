@@ -14,6 +14,7 @@ import { getService, services } from "@/content/services";
 import { projects } from "@/content/projects";
 import { serviceGalleries } from "@/content/gallery";
 import { site } from "@/content/site";
+import { ImageReveal, Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -81,7 +82,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {/* Intro */}
       <section className="container-page pb-20 lg:pb-28">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-surface lg:aspect-auto lg:min-h-[480px]">
+          <ImageReveal radius="1.75rem" className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-surface lg:aspect-auto lg:min-h-[480px]">
             <Image
               src={service.image}
               alt={service.imageAlt}
@@ -90,8 +91,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover object-top"
             />
-          </div>
-          <div className="flex flex-col justify-center">
+          </ImageReveal>
+          <Reveal delay={0.1} className="flex flex-col justify-center">
             <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               {service.headline}
             </h2>
@@ -108,23 +109,23 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Approach */}
       <section className="bg-surface py-20 lg:py-28">
         <div className="container-page">
-          <SectionHeading eyebrow="Our approach" title={service.approachTitle} aside={service.approachIntro} />
-          <ol className="mt-12 grid gap-4 md:grid-cols-3">
+          <SectionHeading eyebrow="How we do it" title={service.approachTitle} aside={service.approachIntro} />
+          <RevealGroup as="ul" className="mt-12 grid gap-4 md:grid-cols-3">
             {service.steps.map((step, i) => (
-              <li key={step.title} className="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-line sm:p-8">
-                <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(3, "0")}</span>
+              <RevealItem key={step.title} className="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-line sm:p-8">
+                <span className="font-mono text-xs text-brand-600 tabular-nums">Step {i + 1}</span>
                 <h3 className="mt-6 text-lg font-semibold">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
-              </li>
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
       </section>
 
@@ -132,9 +133,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {gallery.length > 0 && (
         <section className="container-page py-20 lg:py-28">
           <SectionHeading
-            eyebrow="From the field"
-            title={`${service.name} in practice`}
-            aside="Photographs from Admoltech sites and installations. Select any image to enlarge it."
+            eyebrow="Photos"
+            title="Our installations"
+            aside="Taken by our crews on site. Tap a photo to enlarge it."
           />
           <div className="mt-12">
             <Gallery images={gallery} columns={4} />
@@ -146,7 +147,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {relatedProjects.length > 0 && (
         <section className="container-page pb-20 lg:pb-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Case studies" title="Related projects" className="flex-1" />
+            <SectionHeading eyebrow="Projects" title="Jobs we've done like this" className="flex-1" />
             <ButtonLink href="/projects" variant="outline" size="sm" arrow>
               All projects
             </ButtonLink>
@@ -165,14 +166,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="border-t border-line py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Eyebrow>Applications</Eyebrow>
+            <Eyebrow>Where it fits</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance">
               {service.applicationsTitle}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">{service.applications}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-sm font-medium">Related services</p>
+            <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Often paired with</p>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {related.map((r) => (
                 <li key={r.slug}>

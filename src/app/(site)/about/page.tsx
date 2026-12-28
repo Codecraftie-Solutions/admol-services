@@ -1,73 +1,108 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BadgeCheck, ClipboardCheck, HardHat, Headphones, Layers, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
-import { Eyebrow, SectionHeading } from "@/components/ui/section-heading";
+import { Eyebrow } from "@/components/ui/section-heading";
 import { MediaSection } from "@/components/media/media-section";
 import { CtaPanel } from "@/components/site/cta-panel";
+import { ImageReveal, Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { CountUp } from "@/components/motion/count-up";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { documentedStates } from "@/content/gallery";
 import { projects } from "@/content/projects";
+import { sites } from "@/content/sites";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Admoltech Services Ltd. (RC 8095737) is a registered Abuja-based contractor delivering solar, security, water and infrastructure projects across Nigeria.",
+    "Admoltech Services Ltd. (RC 8095737) is an Abuja contractor for solar lighting, backup power, boreholes, CCTV and roads, led by founder and CEO Ademola Adedeji.",
   alternates: { canonical: "/about" },
 };
 
-const principles = [
-  { icon: ClipboardCheck, title: "Site assessment", body: "We review the location, operating conditions and practical requirements before defining the work." },
-  { icon: Layers, title: "Technical planning", body: "The project scope, materials and delivery sequence are coordinated around the site assessment." },
-  { icon: ShieldCheck, title: "Safety and quality", body: "Work is planned and reviewed with attention to safe execution and suitable project materials." },
-  { icon: HardHat, title: "Skilled execution", body: "Field installation and supporting works are coordinated by the appropriate technical personnel." },
-  { icon: Headphones, title: "Ongoing support", body: "Our team remains accessible for maintenance guidance and technical questions after delivery." },
-  { icon: BadgeCheck, title: "Transparent delivery", body: "Scope, progress and handover requirements are communicated clearly throughout the project." },
-];
-
 export default function AboutPage() {
   const stats = [
-    { value: String(services.length), label: "Core service lines" },
-    { value: String(documentedStates.length), label: "States with documented field work" },
-    { value: String(projects.length), label: "Published case studies" },
-    { value: "RC 8095737", label: "Registered Nigerian company" },
+    { value: services.length, label: "Trades under one company" },
+    { value: documentedStates.length, label: "States with GPS-stamped work" },
+    { value: sites.length, label: "Sites on record" },
+    { value: projects.length, label: "Projects written up" },
+  ];
+
+  const details: { label: string; value: React.ReactNode }[] = [
+    { label: "Registered name", value: site.name },
+    { label: "Registration", value: `${site.rcNumber}, Corporate Affairs Commission` },
+    { label: "Office", value: site.address },
+    { label: "Founder & CEO", value: "Ademola Adedeji" },
+    {
+      label: "Phone",
+      value: site.phones.map((p) => (
+        <a key={p.href} href={p.href} className="block hover:text-brand-600">
+          {p.display}
+        </a>
+      )),
+    },
+    {
+      label: "Email",
+      value: (
+        <a href={`mailto:${site.email}`} className="hover:text-brand-600">
+          {site.email}
+        </a>
+      ),
+    },
+    {
+      label: "Services",
+      value: services.map((s, i) => (
+        <span key={s.slug}>
+          <Link href={`/services/${s.slug}`} className="hover:text-brand-600">
+            {s.name}
+          </Link>
+          {i < services.length - 1 ? ", " : ""}
+        </span>
+      )),
+    },
+    { label: "States worked in", value: documentedStates.join(", ") },
+    { label: "Broadcast coverage", value: "NTA Channel 5 Abuja, AIT" },
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow="About us"
-        title="A practical partner for complex field work."
-        description="Admoltech Services Ltd. is a registered, Abuja-based multidisciplinary contractor delivering solar, security, water and infrastructure projects across Nigeria."
+        eyebrow="About"
+        title="Registered in Nigeria, based in Utako, working in seven states."
+        description="Admoltech Services Ltd. takes on solar, water, security and civil works under one company, so one team is responsible from the first site visit to the handover."
         crumbs={[{ label: "About", href: "/about" }]}
         image="/images/field/lugbe-estate-header.jpg"
         imageAlt="Admoltech solar street lights along an estate road in Lugbe, FCT"
       />
 
-      {/* Stats */}
       <section className="container-page pb-20 lg:pb-28">
-        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <RevealGroup as="div" className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
           {stats.map((s, i) => (
-            <div
+            <RevealItem
+              as="div"
               key={s.label}
-              className={
-                i === 1
-                  ? "rounded-[var(--radius-card)] bg-brand-500 p-6 text-white"
-                  : "rounded-[var(--radius-card)] bg-surface p-6"
-              }
+              className={cn(
+                "py-8",
+                i % 2 === 1 && "border-l border-line pl-6",
+                i > 0 && "lg:border-l lg:border-line lg:pl-8",
+              )}
             >
-              <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
-              <dt className={i === 1 ? "mt-2 text-sm text-white/85" : "mt-2 text-sm text-muted"}>{s.label}</dt>
-            </div>
+              <p className="text-5xl font-semibold tracking-tight sm:text-6xl">
+                <CountUp value={s.value} />
+              </p>
+              <p className="mt-2 text-sm text-muted">{s.label}</p>
+            </RevealItem>
           ))}
-        </dl>
+        </RevealGroup>
       </section>
 
-      {/* Founder */}
       <section className="container-page pb-20 lg:pb-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-surface lg:col-span-5">
+          <ImageReveal
+            radius="1.75rem"
+            className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-surface lg:col-span-5"
+          >
             <Image
               src="/images/team/ademola-adedeji.jpeg"
               alt="Ademola Adedeji, Founder and CEO of Admoltech Services Ltd."
@@ -75,23 +110,20 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-          </div>
-          <div className="lg:col-span-7">
+          </ImageReveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
             <Eyebrow>Leadership</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Registered, accountable and built around delivery.
+              One company answers for the whole job.
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Admoltech Services Ltd. provides solar street lights, inverter installation,
-                solar-powered boreholes, CCTV camera setup, road construction and general
-                contracting — combining practical engineering, quality equipment and attentive
-                support to deliver systems clients can rely on.
+                A new estate road might need asphalt, street lights, a borehole and cameras at the
+                gate. Hire four contractors and you spend your time managing the gaps between them.
               </p>
               <p>
-                One delivery partner across solar, electrical, water, surveillance and civil
-                infrastructure means fewer hand-offs, clearer responsibility and a single point of
-                contact from assessment to handover.
+                Admoltech covers those trades under one registration, with one office to call. The
+                company is led by its founder and CEO, Ademola Adedeji, from Utako, Abuja.
               </p>
             </div>
             <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
@@ -108,29 +140,32 @@ export default function AboutPage() {
                 LinkedIn ↗
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Principles */}
       <section className="bg-surface py-20 lg:py-28">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="How we deliver"
-            title="Planning, execution and support"
-            aside="The same principles apply whether we are lighting a single street or coordinating a multi-package contract."
-          />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {principles.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-line sm:p-8">
-                <span className="grid size-11 place-items-center rounded-full bg-brand-50 text-brand-600">
-                  <Icon aria-hidden className="size-5" />
-                </span>
-                <h3 className="mt-6 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
-              </li>
+        <div className="container-page grid gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>Company details</Eyebrow>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance">For your vendor file.</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              The details procurement teams usually ask for first. If you need a document that
+              isn&apos;t listed, email us and we&apos;ll send it.
+            </p>
+          </Reveal>
+          <RevealGroup
+            as="div"
+            stagger={0.04}
+            className="divide-y divide-line rounded-[var(--radius-card)] bg-white px-6 ring-1 ring-line lg:col-span-8"
+          >
+            {details.map((d) => (
+              <RevealItem as="div" key={d.label} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-6">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase sm:pt-0.5">{d.label}</p>
+                <div className="text-sm sm:col-span-2">{d.value}</div>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </section>
 
@@ -138,8 +173,9 @@ export default function AboutPage() {
 
       <div className="pt-20 lg:pt-28">
         <CtaPanel
-          title="Work with a registered, accountable contractor."
-          body={`Visit us at ${site.address}, or send your project details and we’ll respond during business hours.`}
+          title="Visit the office, or send us the site."
+          body={`We're at ${site.address}. If you'd rather not travel, a few photos on WhatsApp is enough to start.`}
+          image="/images/field/bridge-street-light-install.jpg"
         />
       </div>
     </>

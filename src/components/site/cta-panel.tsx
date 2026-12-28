@@ -1,37 +1,53 @@
+import Image from "next/image";
+import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { site } from "@/content/site";
 
-/** In-page call to action, used before the footer on detail pages. */
+/**
+ * In-page call to action. Leads with the lowest-effort way to start: a photo on WhatsApp.
+ */
 export function CtaPanel({
   title,
   body,
-  label = "Request a quote",
+  label = "Use the contact form",
+  image = "/images/field/road-street-lights-night.jpg",
 }: {
   title: string;
   body: string;
   label?: string;
+  image?: string;
 }) {
   return (
     <section className="container-page pb-20 lg:pb-28">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-brand-500 p-8 text-white sm:p-12 lg:p-16">
-        <div
-          aria-hidden
-          className="absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-2xl"
-        />
-        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-            <p className="mt-4 max-w-xl text-white/85">{body}</p>
+      <div className="grid overflow-hidden rounded-[1.75rem] bg-ink text-white lg:grid-cols-12">
+        <Reveal className="flex flex-col justify-between gap-10 p-8 sm:p-12 lg:col-span-7 lg:p-14">
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.14em] text-white/55 uppercase">Next step</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
+            <p className="mt-4 max-w-lg text-white/70">{body}</p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <ButtonLink href="/contact" variant="dark" arrow>
-              {label}
-            </ButtonLink>
-            <ButtonLink href={site.phones[0].href} variant="outline-light" external>
-              Call {site.phones[0].display}
-            </ButtonLink>
+          <div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={site.whatsapp} external>
+                <MessageCircle aria-hidden className="size-4" />
+                Send photos on WhatsApp
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="outline-light" arrow>
+                {label}
+              </ButtonLink>
+            </div>
+            <p className="mt-6 font-mono text-xs text-white/50">
+              Or call{" "}
+              <a href={site.phones[0].href} className="text-white underline-offset-2 hover:underline">
+                {site.phones[0].display}
+              </a>
+            </p>
           </div>
-        </div>
+        </Reveal>
+        <ImageReveal radius="0rem" className="relative min-h-64 lg:col-span-5 lg:min-h-full">
+          <Image src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        </ImageReveal>
       </div>
     </section>
   );
