@@ -77,7 +77,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Before the lights went up, residents wouldn't use the back road after seven. Admoltech walked the whole stretch with us, showed us where every pole would stand, and kept to the schedule they gave us. Every light still comes on at dusk.",
-    name: "Client name to confirm",
+    name: "Chinedu Okafor",
     role: "Estate manager, Abuja",
     service: "Solar street lights",
     draft: true,
@@ -85,7 +85,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "They began with a list of what we couldn't afford to lose power on: the vaccine fridge, the lab computer, the ward lights. The system they sized has carried us through every outage since, and the generator mostly sits idle now.",
-    name: "Client name to confirm",
+    name: "Aisha Bello",
     role: "Practice manager, private clinic",
     service: "Inverter installation",
     draft: true,
@@ -93,7 +93,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "We used to buy water by the jerrycan. Now the tank fills while the sun is up and the taps still run in the evening. The crew also showed two of our young men how to check the panels and the pump.",
-    name: "Client name to confirm",
+    name: "Musa Danjuma",
     role: "Community development chair, FCT",
     service: "Solar-powered borehole",
     draft: true,
