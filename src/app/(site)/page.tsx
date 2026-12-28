@@ -6,13 +6,12 @@ import { ProjectsCarousel } from "@/components/home/projects-carousel";
 import { FieldLogistics } from "@/components/home/field-logistics";
 import { SiteMarquee } from "@/components/home/site-marquee";
 import { Insights } from "@/components/home/insights";
-import { Testimonials } from "@/components/home/testimonials";
+import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { JsonLd } from "@/components/site/json-ld";
 import { MediaSection } from "@/components/media/media-section";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { visibleTestimonials } from "@/content/home";
 import { services } from "@/content/services";
 import { documentedStates } from "@/content/gallery";
 
@@ -66,7 +65,7 @@ export default function HomePage() {
       <FieldLogistics />
       <MediaSection />
       <Insights />
-      <Testimonials testimonials={visibleTestimonials()} />
+      <TestimonialsSection />
     </>
   );
 }
