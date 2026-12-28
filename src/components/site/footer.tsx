@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
 import { RollingNumber } from "@/components/motion/rolling-number";
+import { SocialIcon } from "@/components/ui/social-icons";
 import { services } from "@/content/services";
 
 const company = [
@@ -94,16 +95,18 @@ export function Footer() {
               {site.email}
             </a>
           </li>
-          <li className="flex gap-4 pt-2">
-            {site.social.map((s) => (
+          <li className="flex gap-2 pt-3">
+            {[...site.social, { label: "WhatsApp", href: site.whatsapp }].map((s) => (
               <a
                 key={s.href}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white"
+                aria-label={`Admoltech on ${s.label}`}
+                title={s.label}
+                className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-400 hover:text-white"
               >
-                {s.label}
+                <SocialIcon name={s.label} className="size-4" />
               </a>
             ))}
           </li>
