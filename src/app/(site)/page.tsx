@@ -64,7 +64,7 @@ export default async function HomePage() {
           })),
         }}
       />
-      <Hero featured={projects[0]} />
+      <Hero projects={projects} />
       <SiteMarquee sites={sites} />
       <AboutStats />
       <Solutions />

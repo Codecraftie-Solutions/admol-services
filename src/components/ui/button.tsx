@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "dark" | "outline" | "outline-light" | "ghost";
+type Variant = "primary" | "sun" | "dark" | "outline" | "outline-light" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand-500 text-white hover:bg-brand-600",
+  sun: "bg-sun-400 text-ink hover:bg-sun-300",
   dark: "bg-ink text-white hover:bg-ink-soft",
   outline: "border border-line text-ink hover:border-ink",
   "outline-light": "border border-white/30 text-white hover:border-white hover:bg-white/10",
